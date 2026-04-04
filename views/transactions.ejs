@@ -1,0 +1,12 @@
+<% layout('layout') %>
+
+<section class="content-grid">
+  <div class="page-heading" data-reveal>
+    <span class="eyebrow"><%= t('Transactions') %></span>
+    <h1><%= t('Full transaction history with inline suspicious badges.') %></h1>
+  </div>
+
+  <article class="surface-card" data-reveal>
+    <%- include('partials/transaction-list', { decoratedTransactions }) %>
+  </article>
+</section>

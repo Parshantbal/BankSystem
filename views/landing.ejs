@@ -1,0 +1,205 @@
+<% layout('layout') %>
+
+<section class="landing-hero" data-reveal>
+  <div class="landing-copy">
+    <div class="hero-brand-lockup">
+      <span class="hero-brand-mark">S</span>
+      <div class="hero-brand-text">
+        <strong>SafeBank</strong>
+        <small><%= t('Your Money, Your Control') %></small>
+      </div>
+    </div>
+
+    <span class="hero-kicker"><%= t('Fast. Secure. Smart Banking.') %></span>
+    <h1><%= t('Control your money instantly.') %></h1>
+    <p>
+      <%= t('Sign up in minutes, see your balance first, send money fast, and keep protection visible at every step.') %>
+    </p>
+
+    <div class="hero-actions">
+      <a class="primary-button" href="/signup"><%= t('Create account') %></a>
+      <a class="ghost-button" href="/login"><%= t('Login') %></a>
+    </div>
+
+    <p class="hero-helper-note">
+      <%= t('Face login can be enabled after your first secure sign in.') %>
+    </p>
+    <br>
+
+    <div class="hero-trust-grid">
+      <article class="hero-trust-card">
+        <span class="hero-trust-label"><%= t('Bank-grade security') %></span>
+        <strong><%= t('Protection stays visible') %></strong>
+        <p><%= t('OTP, password, face lock, and alerts stay easy to reach.') %></p>
+      </article>
+      <article class="hero-trust-card hero-trust-card-success">
+        <span class="hero-trust-label"><%= t('Simulated compliance') %></span>
+        <strong><%= t('Demo built for trust') %></strong>
+        <p><%= t('A safe project-style banking flow with security-first screens.') %></p>
+      </article>
+      <article class="hero-trust-card">
+        <span class="hero-trust-label"><%= t('Trusted demo flow') %></span>
+        <strong><%= featuredStats.totalUsers %> <%= t('demo users') %></strong>
+        <p><%= t('Fast transfers, balance-first home, and stronger mobile layout.') %></p>
+      </article>
+    </div>
+  </div>
+
+  <div class="hero-showcase">
+    <div class="showcase-orb showcase-orb-one"></div>
+    <div class="showcase-orb showcase-orb-two"></div>
+
+    <div class="showcase-card showcase-card-main">
+      <div class="showcase-card-top">
+        <span><%= t('Home dashboard') %></span>
+        <span class="showcase-demo-pill"><%= t('Demo preview') %></span>
+      </div>
+
+      <div class="showcase-balance-block">
+        <small><%= t('Available balance') %></small>
+        <h2><%= formatCurrency(54560) %></h2>
+        <p><%= t('Example home layout with balance first, quick actions, and visible security status.') %></p>
+      </div>
+
+      <div class="showcase-action-row">
+        <span><%= t('Add money') %></span>
+        <span><%= t('Send money') %></span>
+        <span><%= t('Virtual card') %></span>
+      </div>
+
+      <div class="showcase-security-strip">
+        <strong><%= t('Security visible on home') %></strong>
+        <p><%= t('Users see protection status before they start moving money.') %></p>
+      </div>
+
+      <div class="showcase-feed">
+        <article class="showcase-feed-item">
+          <div>
+            <strong><%= t('Incoming transfer') %></strong>
+            <small><%= t('Demo data only') %></small>
+          </div>
+          <span class="showcase-amount positive">+<%= formatCurrency(2500) %></span>
+        </article>
+        <article class="showcase-feed-item showcase-feed-item-alert">
+          <div>
+            <strong><%= t('Suspicious activity flagged') %></strong>
+            <small><%= t('Inline risk badge on the transaction list') %></small>
+          </div>
+          <span class="showcase-alert-pill"><%= t('Alert') %></span>
+        </article>
+      </div>
+
+      <p class="showcase-demo-note"><%= t('Preview uses sample values to show the product layout.') %></p>
+    </div>
+
+    <div class="showcase-card showcase-card-support showcase-card-support-security">
+      <span class="showcase-mini-label"><%= t('One-tap control') %></span>
+      <strong><%= t('Freeze card in one tap') %></strong>
+      <p><%= t('Fast protection if the user wants to pause card activity immediately.') %></p>
+    </div>
+
+    <div class="showcase-card showcase-card-support showcase-card-support-virtual">
+      <span class="showcase-mini-label"><%= t('Safer spending') %></span>
+      <strong><%= t('Virtual card ready') %></strong>
+      <p><%= t('Fresh masked card details for cleaner online payments.') %></p>
+    </div>
+  </div>
+</section>
+
+<section class="landing-section" data-reveal>
+  <div class="section-copy">
+    <span class="eyebrow"><%= t('Features') %></span>
+    <h2><%= t('Everything important stays close.') %></h2>
+    <p><%= t('A cleaner home screen with money first, actions next, and less clutter.') %></p>
+  </div>
+
+  <div class="landing-grid landing-grid-features">
+    <article class="feature-card">
+      <span class="feature-icon">01</span>
+      <h3><%= t('Balance-first home') %></h3>
+      <p><%= t('Users see money first instead of hunting through menus.') %></p>
+    </article>
+    <article class="feature-card">
+      <span class="feature-icon">02</span>
+      <h3><%= t('Fast payments') %></h3>
+      <p><%= t('Add money, send money, and view recent activity from one flow.') %></p>
+    </article>
+    <article class="feature-card">
+      <span class="feature-icon">03</span>
+      <h3><%= t('Clear security controls') %></h3>
+      <p><%= t('Freeze card, face lock, and risk alerts stay visible and easy to use.') %></p>
+    </article>
+  </div>
+</section>
+
+<section class="landing-section" data-reveal>
+  <div class="section-copy">
+    <span class="eyebrow"><%= t('Security') %></span>
+    <h2><%= t('Protection is part of the product, not hidden in settings.') %></h2>
+    <p><%= t('SafeBank keeps safety controls close to the actions that matter most.') %></p>
+  </div>
+
+  <div class="security-showcase">
+    <article class="security-panel security-panel-primary">
+      <span class="security-label"><%= t('SafeBank Security Center') %></span>
+      <h3><%= t('One place for card control, flagged activity, and trusted device review.') %></h3>
+      <div class="security-checklist">
+        <span><%= t('Freeze or unfreeze card instantly') %></span>
+        <span><%= t('Review suspicious transactions inline') %></span>
+        <span><%= t('Manage face lock and device access') %></span>
+      </div>
+    </article>
+
+    <div class="security-note-grid">
+      <article class="security-note-card">
+        <span class="security-label"><%= t('Alert design') %></span>
+        <strong><%= t('Red is reserved for danger only') %></strong>
+        <p><%= t('Warnings stay sharp and easy to notice across the app.') %></p>
+      </article>
+      <article class="security-note-card">
+        <span class="security-label"><%= t('Login flow') %></span>
+        <strong><%= t('Password first, OTP fallback') %></strong>
+        <p><%= t('Users get a cleaner sign-in path with secure recovery when needed.') %></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="landing-section" data-reveal>
+  <div class="section-copy">
+    <span class="eyebrow"><%= t('Trust') %></span>
+    <h2><%= t('A stronger demo feels more believable.') %></h2>
+    <p><%= t('Clear trust signals help the product feel serious from the first view.') %></p>
+  </div>
+
+  <div class="trust-grid">
+    <article class="trust-card testimonial-card">
+      <p><%= t('"The balance-first layout and visible security strip make it feel closer to a real banking app."') %></p>
+      <strong><%= t('Product demo review') %></strong>
+      <span><%= t('Early viewer feedback') %></span>
+    </article>
+    <article class="trust-card testimonial-card">
+      <p><%= t('"The blue brand system is cleaner now, and the first screen finally feels focused."') %></p>
+      <strong><%= t('Design review note') %></strong>
+      <span><%= t('UI direction feedback') %></span>
+    </article>
+    <article class="trust-card trust-card-stats">
+      <span class="security-label"><%= t('Trust snapshot') %></span>
+      <div class="trust-stat-row">
+        <div class="trust-stat-card">
+          <strong><%= featuredStats.totalUsers %></strong>
+          <span><%= t('demo users') %></span>
+        </div>
+        <div class="trust-stat-card">
+          <strong><%= featuredStats.payoutSpeed %></strong>
+          <span><%= t('transfer speed') %></span>
+        </div>
+        <div class="trust-stat-card">
+          <strong><%= featuredStats.trustScore %></strong>
+          <span><%= t('positive trust score') %></span>
+        </div>
+      </div>
+      <p class="trust-footnote"><%= t('All values here are product-demo indicators for presentation only.') %></p>
+    </article>
+  </div>
+</section>

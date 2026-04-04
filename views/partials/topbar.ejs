@@ -1,0 +1,29 @@
+<%
+  const initials = (currentUser?.fullName || 'SB')
+    .split(' ')
+    .map((part) => part[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
+%>
+
+<header class="topbar" data-reveal>
+  <div>
+    <a href="/dashboard" class="brandmark">SafeBank</a>
+    <p class="topbar-copy"><%= t('Secure banking, built for control') %></p>
+  </div>
+
+  <div class="topbar-actions">
+    <div class="user-chip">
+      <span class="user-chip-avatar"><%= initials %></span>
+      <div>
+        <strong><%= currentUser.fullName %></strong>
+        <small><%= t('Last login') %> <%= formatDate(currentUser.lastLoginAt || currentUser.createdAt) %></small>
+      </div>
+    </div>
+
+    <form action="/logout" method="POST">
+      <button class="ghost-button" type="submit"><%= t('Logout') %></button>
+    </form>
+  </div>
+</header>

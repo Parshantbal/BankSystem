@@ -1,0 +1,109 @@
+<% layout('layout') %>
+
+<section class="content-grid">
+  <div class="page-heading" data-reveal>
+    <span class="eyebrow"><%= t('Profile') %></span>
+    <h1><%= t('Your SafeBank identity, status, and account overview.') %></h1>
+  </div>
+
+  <div class="dual-grid">
+    <article class="surface-card" data-reveal>
+      <span class="eyebrow"><%= t('Account details') %></span>
+      <h2><%= user.fullName %></h2>
+      <div class="detail-stack">
+        <div class="detail-row">
+          <span><%= t('Phone') %></span>
+          <strong><%= user.phone %></strong>
+        </div>
+        <div class="detail-row">
+          <span><%= t('Email') %></span>
+          <strong><%= user.email || t('Not added') %></strong>
+        </div>
+        <div class="detail-row">
+          <span><%= t('Status') %></span>
+          <strong><%= user.status %></strong>
+        </div>
+        <div class="detail-row">
+          <span><%= t('Verified') %></span>
+          <strong><%= user.phoneVerified ? t('Yes') : t('No') %></strong>
+        </div>
+        <div class="detail-row">
+          <span><%= t('Language') %></span>
+          <strong><%= user.preferredLanguage %></strong>
+        </div>
+      </div>
+    </article>
+
+    <article class="surface-card" data-reveal>
+      <span class="eyebrow"><%= t('Protection summary') %></span>
+      <h2><%= t('Security posture') %></h2>
+      <div class="detail-stack">
+        <div class="detail-row">
+          <span><%= t('Trusted devices') %></span>
+          <strong><%= devices.length %></strong>
+        </div>
+        <div class="detail-row">
+          <span><%= t('Card status') %></span>
+          <strong><%= card.isFrozen ? t('Frozen') : t('Active') %></strong>
+        </div>
+        <div class="detail-row">
+          <span><%= t('Flagged activity') %></span>
+          <strong><%= flaggedCount %></strong>
+        </div>
+        <div class="detail-row">
+          <span><%= t('Last login') %></span>
+          <strong><%= formatDate(user.lastLoginAt || user.updatedAt) %></strong>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="dual-grid">
+    <article class="surface-card" data-reveal>
+      <span class="eyebrow"><%= t('Your QR code') %></span>
+      <h2><%= t('Receive profile and wallet details faster') %></h2>
+      <div class="qr-card">
+        <img class="qr-code-image" src="<%= qrCodeDataUrl %>" alt="SafeBank profile QR code" />
+        <p><%= t('Share this QR to quickly identify your SafeBank account profile and wallet contact details.') %></p>
+      </div>
+    </article>
+
+    <article class="surface-card" data-reveal>
+      <span class="eyebrow"><%= t('Language') %></span>
+      <h2><%= t('Choose your app language') %></h2>
+      <form class="stacked-form" action="/profile/language" method="POST">
+        <label>
+          <span><%= t('Preferred language') %></span>
+          <select name="language">
+            <% languageOptions.forEach((language) => { %>
+              <option value="<%= language.value %>" <%= user.preferredLanguage === language.value ? 'selected' : '' %>>
+                <%= language.label %>
+              </option>
+            <% }) %>
+          </select>
+        </label>
+        <button class="primary-button wide-button" type="submit"><%= t('Update language') %></button>
+      </form>
+    </article>
+  </div>
+
+  <article class="surface-card" data-reveal>
+    <span class="eyebrow"><%= t('Password access') %></span>
+    <h2><%= t('Set or change your login password') %></h2>
+    <form class="stacked-form password-grid" action="/profile/password" method="POST">
+      <label>
+        <span><%= t('Current password') %></span>
+        <input type="password" name="currentPassword" placeholder="<%= t('Enter current password') %>" minlength="6" required />
+      </label>
+      <label>
+        <span><%= t('New password') %></span>
+        <input type="password" name="password" placeholder="<%= t('Create a password') %>" minlength="6" required />
+      </label>
+      <label>
+        <span><%= t('Confirm password') %></span>
+        <input type="password" name="confirmPassword" placeholder="<%= t('Confirm password') %>" minlength="6" required />
+      </label>
+      <button class="primary-button" type="submit"><%= t('Save password') %></button>
+    </form>
+  </article>
+</section>

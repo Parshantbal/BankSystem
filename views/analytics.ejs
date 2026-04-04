@@ -1,0 +1,47 @@
+<% layout('layout') %>
+
+<section class="content-grid">
+  <div class="page-heading" data-reveal>
+    <span class="eyebrow"><%= t('Analytics') %></span>
+    <h1><%= t('Simple money movement analytics built from your SafeBank activity.') %></h1>
+  </div>
+
+  <section class="summary-row">
+    <article class="summary-card" data-reveal>
+      <span><%= t('Total inflow') %></span>
+      <strong><%= formatCurrency(totals.inflow) %></strong>
+    </article>
+    <article class="summary-card" data-reveal>
+      <span><%= t('Total outflow') %></span>
+      <strong><%= formatCurrency(totals.outflow) %></strong>
+    </article>
+    <article class="summary-card" data-reveal>
+      <span><%= t('Transfers') %></span>
+      <strong><%= totals.transfers %></strong>
+    </article>
+    <article class="summary-card" data-reveal>
+      <span><%= t('Flagged') %></span>
+      <strong><%= totals.flagged %></strong>
+    </article>
+  </section>
+
+  <article class="surface-card" data-reveal>
+    <div class="section-heading">
+        <div>
+          <span class="eyebrow"><%= t('7-day movement') %></span>
+          <h2><%= t('Inflow vs outflow') %></h2>
+        </div>
+      </div>
+    <div class="chart-grid">
+      <% chartData.forEach((item) => { %>
+        <div class="chart-group">
+          <div class="chart-bars">
+            <span class="chart-bar inflow" style="height: <%= item.inflowHeight %>"></span>
+            <span class="chart-bar outflow" style="height: <%= item.outflowHeight %>"></span>
+          </div>
+          <small><%= formatChartLabel(item.label) %></small>
+        </div>
+      <% }) %>
+    </div>
+  </article>
+</section>

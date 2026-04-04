@@ -1,0 +1,11 @@
+<% if (success?.length || error?.length) { %>
+  <section class="flash-stack">
+    <% success.forEach((message) => { %>
+      <div class="flash-banner flash-success"><%= message %></div>
+    <% }) %>
+    <% error.forEach((message) => { %>
+      <div class="flash-banner flash-error"><%= message %></div>
+    <% }) %>
+  </section>
+<% } %>
+

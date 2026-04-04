@@ -1,0 +1,67 @@
+<% layout('layout') %>
+
+<section class="auth-shell">
+  <article class="auth-card" data-reveal>
+    <div class="auth-copy">
+      <span class="eyebrow"><%= t('Login') %></span>
+      <h1><%= t('Welcome back to SafeBank.') %></h1>
+      <p><%= t('Sign in with your phone or email. OTP and face lock stay available when you need them.') %></p>
+    </div>
+
+    <%# Phone + Password login %>
+    <form class="auth-form" action="/login" method="POST">
+      <label>
+        <span><%= t('Phone number') %></span>
+        <input type="tel" name="phone" placeholder="<%= t('Enter registered phone number') %>" data-phone-field />
+      </label>
+
+      <label>
+        <span><%= t('Password') %></span>
+        <input type="password" name="password" placeholder="<%= t('Enter your password') %>" required />
+      </label>
+
+      <button class="primary-button wide-button" type="submit"><%= t('Login with phone') %></button>
+    </form>
+
+    <div class="auth-divider"><span><%= t('or login with email') %></span></div>
+
+    <%# Email + Password login %>
+    <form class="auth-form" action="/login/email" method="POST">
+      <label>
+        <span><%= t('Email address') %></span>
+        <input type="email" name="email" placeholder="<%= t('Enter registered email') %>" required />
+      </label>
+
+      <label>
+        <span><%= t('Password') %></span>
+        <input type="password" name="password" placeholder="<%= t('Enter your password') %>" required />
+      </label>
+
+      <button class="primary-button wide-button" type="submit"><%= t('Login with email') %></button>
+    </form>
+
+    <div class="auth-divider"><span><%= t('or use another path') %></span></div>
+
+    <%# OTP login %>
+    <form class="auth-form compact-auth-form" action="/login/request-otp" method="POST">
+      <label>
+        <span><%= t('OTP login') %></span>
+        <input type="tel" name="phone" placeholder="<%= t('Enter number for OTP') %>" required data-phone-field />
+      </label>
+      <button class="ghost-button wide-button" type="submit"><%= t('Continue with OTP') %></button>
+    </form>
+
+    <div class="auth-inline-links">
+      <a href="/face-login"><%= t('Use face login') %></a>
+      <a href="/forgot-password"><%= t('Forgot password') %></a>
+      <a href="/signup"><%= t('Create account') %></a>
+    </div>
+  </article>
+
+  <aside class="auth-aside" data-reveal>
+    <div class="security-promise-card">
+      <strong><%= t('Your account is protected') %></strong>
+      <p><%= t('Login with phone, email, OTP, or face lock — all secured with 256-bit encryption.') %></p>
+    </div>
+  </aside>
+</section>

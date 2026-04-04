@@ -1,0 +1,30 @@
+<% if (!decoratedTransactions.length) { %>
+  <div class="empty-state">
+    <h3><%= t('No transactions yet') %></h3>
+    <p><%= t('Your activity will appear here once you add money or send a transfer.') %></p>
+  </div>
+<% } else { %>
+  <div class="transaction-list">
+    <% decoratedTransactions.forEach((transaction) => { %>
+      <article class="transaction-item" data-reveal>
+        <div class="transaction-copy">
+          <div class="transaction-title-row">
+            <h4><%= transaction.title %></h4>
+            <% if (transaction.riskFlag) { %>
+              <span class="risk-badge"><%= t('Flagged') %></span>
+            <% } %>
+          </div>
+          <p><%= transaction.createdAtLabel %> &middot; <%= t('Ref') %> <%= transaction.reference %></p>
+          <% if (transaction.riskReason) { %>
+            <small class="transaction-risk-copy"><%= transaction.riskReason %></small>
+          <% } %>
+        </div>
+
+        <div class="transaction-value <%= transaction.amountTone %>">
+          <strong><%= transaction.amountLabel %></strong>
+          <small><%= transaction.status %></small>
+        </div>
+      </article>
+    <% }) %>
+  </div>
+<% } %>

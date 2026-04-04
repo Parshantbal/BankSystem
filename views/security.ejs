@@ -1,0 +1,123 @@
+<% layout('layout') %>
+
+<section class="content-grid">
+  <div class="page-heading" data-reveal>
+    <span class="eyebrow"><%= t('Security center') %></span>
+    <h1><%= t('Control trusted access, panic actions, and suspicious activity from one place.') %></h1>
+  </div>
+
+  <section class="security-strip security-strip-<%= securityStrip.tone %>" data-reveal>
+    <div>
+      <strong><%= securityStrip.title %></strong>
+      <p><%= securityStrip.body %></p>
+    </div>
+  </section>
+
+  <div class="dual-grid">
+    <article class="surface-card" data-reveal>
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow"><%= t('Card controls') %></span>
+          <h2><%= t('Panic controls') %></h2>
+        </div>
+      </div>
+      <div class="card-status-box <%= card.isFrozen ? 'is-frozen' : '' %>">
+        <strong><%= card.isFrozen ? t('Card frozen') : t('Card active') %></strong>
+        <p><%= card.isFrozen ? t('Transfers and virtual card actions are blocked.') : t('Transfers and virtual card controls are available.') %></p>
+      </div>
+      <div class="action-grid">
+        <form action="/security/card/toggle-freeze" method="POST">
+          <button class="<%= card.isFrozen ? 'primary-button' : 'ghost-button' %>" type="submit">
+            <%= card.isFrozen ? t('Unfreeze card') : t('Freeze card') %>
+          </button>
+        </form>
+        <form action="/security/card/generate-virtual" method="POST">
+          <button class="ghost-button" type="submit"><%= t('Generate virtual card') %></button>
+        </form>
+      </div>
+      <% if (card.isVirtualCardEnabled) { %>
+        <div class="virtual-card-preview">
+          <span><%= t('Virtual card') %></span>
+          <strong><%= card.maskedNumber %></strong>
+          <p>CVV <%= card.maskedCvv %> &middot; <%= t('refreshed') %> <%= formatDate(card.lastRegeneratedAt) %></p>
+        </div>
+      <% } %>
+    </article>
+
+    <article class="surface-card" data-reveal>
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow"><%= t('Face lock') %></span>
+          <h2><%= t('Enable quick login on this device') %></h2>
+        </div>
+      </div>
+      <form class="stacked-form face-capture-form" action="/face/enroll" method="POST" data-face-flow>
+        <input type="hidden" name="redirectTo" value="/security" />
+        <label>
+          <span><%= t('Device label') %></span>
+          <input type="text" name="deviceLabel" placeholder="<%= t('My main phone') %>" />
+        </label>
+
+        <div class="camera-shell">
+          <label class="camera-select-field">
+            <span><%= t('Camera source') %></span>
+            <select data-camera-select disabled>
+              <option value=""><%= t('Enable camera') %></option>
+            </select>
+          </label>
+          <video class="camera-video" autoplay playsinline muted data-face-video></video>
+          <canvas class="camera-canvas" data-face-canvas hidden></canvas>
+          <img class="camera-preview" alt="Face capture preview" data-face-preview hidden />
+          <input type="hidden" name="imageData" data-face-input />
+          <div class="camera-actions">
+            <button class="ghost-button" type="button" data-start-camera><%= t('Enable camera') %></button>
+            <button class="primary-button" type="button" data-capture-face><%= t('Capture face') %></button>
+          </div>
+          <p class="camera-status" data-camera-status><%= t('Enable camera first. SafeBank will prefer a local webcam over a phone-linked camera when possible.') %></p>
+        </div>
+
+        <button class="primary-button wide-button" type="submit"><%= t('Enable face lock') %></button>
+      </form>
+    </article>
+  </div>
+
+  <article class="surface-card" data-reveal>
+    <div class="section-heading">
+        <div>
+          <span class="eyebrow"><%= t('Trusted devices') %></span>
+          <h2><%= t('Manage enrolled face-login devices') %></h2>
+        </div>
+      </div>
+    <% if (!trustedDevices.length) { %>
+      <div class="empty-state">
+        <h3><%= t('No trusted devices yet') %></h3>
+        <p><%= t('Enable face lock on this device to speed up future logins.') %></p>
+      </div>
+    <% } else { %>
+      <div class="device-list">
+        <% trustedDevices.forEach((device) => { %>
+          <article class="device-item">
+            <div>
+              <strong><%= device.label %></strong>
+              <p><%= device.isCurrentDevice ? t('Current device') : t('Trusted device') %> &middot; <%= t('Last used') %> <%= formatDate(device.lastUsedAt) %></p>
+            </div>
+            <form action="/security/face/remove-device" method="POST">
+              <input type="hidden" name="enrollmentId" value="<%= device.id %>" />
+              <button class="danger-button" type="submit"><%= t('Remove') %></button>
+            </form>
+          </article>
+        <% }) %>
+      </div>
+    <% } %>
+  </article>
+
+  <article class="surface-card" data-reveal>
+    <div class="section-heading">
+        <div>
+          <span class="eyebrow"><%= t('Flagged activity') %></span>
+          <h2><%= t('Review suspicious transactions') %></h2>
+        </div>
+      </div>
+    <%- include('partials/transaction-list', { decoratedTransactions: decoratedTransactions.filter((item) => item.riskFlag) }) %>
+  </article>
+</section>

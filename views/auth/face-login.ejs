@@ -1,0 +1,44 @@
+<% layout('layout') %>
+
+<section class="auth-shell">
+  <article class="auth-card" data-reveal>
+    <div class="auth-copy">
+      <span class="eyebrow"><%= t('Face lock') %></span>
+      <h1><%= t('Quick login on a trusted device.') %></h1>
+      <p><%= t('This demo face lock works only after OTP setup on the same device. If anything looks off, go back to OTP login.') %></p>
+    </div>
+
+    <form class="auth-form face-capture-form" action="/face/verify-login" method="POST" data-face-flow>
+      <input type="hidden" name="redirectTo" value="/face-login" />
+      <label>
+        <span><%= t('Registered phone number') %></span>
+        <input type="tel" name="phone" placeholder="<%= t('Enter registered phone number') %>" required data-phone-field />
+      </label>
+
+      <div class="camera-shell">
+        <label class="camera-select-field">
+          <span><%= t('Camera source') %></span>
+          <select data-camera-select disabled>
+            <option value=""><%= t('Enable camera') %></option>
+          </select>
+        </label>
+        <video class="camera-video" autoplay playsinline muted data-face-video></video>
+        <canvas class="camera-canvas" data-face-canvas hidden></canvas>
+        <img class="camera-preview" alt="Face capture preview" data-face-preview hidden />
+        <input type="hidden" name="imageData" data-face-input />
+        <div class="camera-actions">
+          <button class="ghost-button" type="button" data-start-camera><%= t('Enable camera') %></button>
+          <button class="primary-button" type="button" data-capture-face><%= t('Capture face') %></button>
+        </div>
+        <p class="camera-status" data-camera-status><%= t('Enable camera first. SafeBank will prefer a local webcam over a phone-linked camera when possible.') %></p>
+      </div>
+
+      <button class="primary-button wide-button" type="submit"><%= t('Login with face lock') %></button>
+    </form>
+
+    <div class="auth-inline-links">
+      <a href="/login"><%= t('Use OTP instead') %></a>
+      <a href="/signup"><%= t('Create account') %></a>
+    </div>
+  </article>
+</section>

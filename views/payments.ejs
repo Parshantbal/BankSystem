@@ -1,0 +1,62 @@
+<% layout('layout') %>
+
+<section class="content-grid">
+  <div class="page-heading" data-reveal>
+    <span class="eyebrow"><%= t('Payments') %></span>
+    <h1><%= t('Top up your wallet and send money to registered SafeBank users.') %></h1>
+  </div>
+
+  <div class="dual-grid">
+    <article class="surface-card" data-reveal>
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow"><%= t('Add money') %></span>
+          <h2><%= t('Demo self top-up') %></h2>
+        </div>
+      </div>
+      <form class="stacked-form" action="/wallet/add-money" method="POST">
+        <input type="hidden" name="redirectTo" value="/payments" />
+        <label>
+          <span><%= t('Amount') %></span>
+          <input type="number" name="amount" placeholder="<%= t('Enter amount') %>" min="1" max="50000" required />
+        </label>
+        <button class="primary-button wide-button" type="submit"><%= t('Add money now') %></button>
+      </form>
+    </article>
+
+    <article class="surface-card" data-reveal>
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow"><%= t('Send money') %></span>
+          <h2><%= t('Transfer to a registered phone number') %></h2>
+        </div>
+      </div>
+      <form class="stacked-form" action="/wallet/transfer" method="POST">
+        <input type="hidden" name="redirectTo" value="/payments" />
+        <label>
+          <span><%= t('Receiver phone number') %></span>
+          <input type="tel" name="receiverPhone" placeholder="<%= t('Enter registered number') %>" required data-phone-field />
+        </label>
+        <label>
+          <span><%= t('Amount') %></span>
+          <input type="number" name="amount" placeholder="<%= t('Enter amount') %>" min="1" max="50000" required />
+        </label>
+        <button class="primary-button wide-button" type="submit"><%= t('Send money') %></button>
+      </form>
+      <% if (card.isFrozen) { %>
+        <p class="inline-warning"><%= t('Your card is frozen. Unfreeze it in Security before sending money.') %></p>
+      <% } %>
+    </article>
+  </div>
+
+  <section class="surface-card" data-reveal>
+    <div class="section-heading">
+        <div>
+          <span class="eyebrow"><%= t('Payment activity') %></span>
+          <h2><%= t('Recent payment actions') %></h2>
+        </div>
+      <span class="mini-pill"><%= formatCurrency(user.walletBalance) %> <%= t('available') %></span>
+    </div>
+    <%- include('partials/transaction-list', { decoratedTransactions }) %>
+  </section>
+</section>

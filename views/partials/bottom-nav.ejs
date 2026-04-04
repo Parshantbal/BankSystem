@@ -1,0 +1,22 @@
+<nav class="bottom-nav">
+  <a href="/dashboard" class="bottom-nav-link <%= activeTab === 'home' ? 'active' : '' %>">
+    <span class="bottom-nav-icon">◎</span>
+    <span><%= t('Home') %></span>
+  </a>
+  <a href="/payments" class="bottom-nav-link <%= activeTab === 'payments' ? 'active' : '' %>">
+    <span class="bottom-nav-icon">↹</span>
+    <span><%= t('Payments') %></span>
+  </a>
+  <a href="/analytics" class="bottom-nav-link <%= activeTab === 'analytics' ? 'active' : '' %>">
+    <span class="bottom-nav-icon">◔</span>
+    <span><%= t('Analytics') %></span>
+  </a>
+  <a href="/security" class="bottom-nav-link <%= activeTab === 'security' ? 'active' : '' %>">
+    <span class="bottom-nav-icon">⛨</span>
+    <span><%= t('Security') %></span>
+  </a>
+  <a href="/profile" class="bottom-nav-link <%= activeTab === 'profile' ? 'active' : '' %>">
+    <span class="bottom-nav-icon">◌</span>
+    <span><%= t('Profile') %></span>
+  </a>
+</nav>

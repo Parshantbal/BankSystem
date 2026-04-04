@@ -1,0 +1,87 @@
+<% layout('layout') %>
+
+<section class="content-grid">
+  <article class="balance-card" data-reveal>
+    <div>
+      <span class="eyebrow"><%= t('Available balance') %></span>
+      <h1><%= formatCurrency(user.walletBalance) %></h1>
+      <p><%= t('Money first. Security close behind. That is the SafeBank home experience.') %></p>
+    </div>
+    <div class="balance-card-metrics">
+      <div>
+        <small><%= t('30-day inflow') %></small>
+        <strong><%= formatCurrency(monthlyInflow) %></strong>
+      </div>
+      <div>
+        <small><%= t('30-day outflow') %></small>
+        <strong><%= formatCurrency(monthlyOutflow) %></strong>
+      </div>
+    </div>
+  </article>
+
+  <section class="quick-actions surface-card" data-reveal>
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow"><%= t('Quick actions') %></span>
+        <h2><%= t('Move fast') %></h2>
+      </div>
+    </div>
+    <div class="action-grid">
+      <a class="action-chip" href="/payments"><%= t('Add money') %></a>
+      <a class="action-chip" href="/payments"><%= t('Send money') %></a>
+      <a class="action-chip" href="/security"><%= t('Freeze card') %></a>
+      <a class="action-chip" href="/security"><%= t('Virtual card') %></a>
+    </div>
+  </section>
+
+  <section class="security-strip security-strip-<%= securityStrip.tone %>" data-reveal>
+    <div>
+      <strong><%= securityStrip.title %></strong>
+      <p><%= securityStrip.body %></p>
+    </div>
+    <a class="ghost-button" href="/security"><%= t('Open Security') %></a>
+  </section>
+
+  <section class="summary-row">
+    <article class="summary-card" data-reveal>
+      <span><%= t('Trusted devices') %></span>
+      <strong><%= devices.length %></strong>
+    </article>
+    <article class="summary-card" data-reveal>
+      <span><%= t('Card status') %></span>
+      <strong><%= card.isFrozen ? t('Frozen') : t('Active') %></strong>
+    </article>
+    <article class="summary-card" data-reveal>
+      <span><%= t('Flagged activity') %></span>
+      <strong><%= flaggedCount %></strong>
+    </article>
+  </section>
+
+  <section class="surface-card" data-reveal>
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow"><%= t('Recent activity') %></span>
+        <h2><%= t('Transactions') %></h2>
+      </div>
+      <a class="text-link" href="/transactions"><%= t('View all') %></a>
+    </div>
+    <%- include('partials/transaction-list', { decoratedTransactions: decoratedTransactions.slice(0, 5) }) %>
+  </section>
+
+  <section class="surface-card" data-reveal>
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow"><%= t('Panic controls') %></span>
+        <h2><%= t('Stay one tap away from protection') %></h2>
+      </div>
+    </div>
+    <div class="action-grid">
+      <form action="/security/card/toggle-freeze" method="POST">
+        <button class="<%= card.isFrozen ? 'primary-button' : 'ghost-button' %>" type="submit">
+          <%= card.isFrozen ? t('Unfreeze card') : t('Freeze card') %>
+        </button>
+      </form>
+      <a class="ghost-button" href="/security"><%= t('Manage virtual card') %></a>
+    </div>
+  </section>
+</section>

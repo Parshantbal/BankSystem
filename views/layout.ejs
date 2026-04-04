@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="<%= currentLanguage.toLowerCase() %>">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= pageTitle %></title>
+    <link rel="stylesheet" href="/stylesheets/app.css" />
+    <% if (firebaseClientConfig) { %>
+      <script id="firebase-client-config" type="application/json"><%- JSON.stringify(firebaseClientConfig) %></script>
+    <% } %>
+  </head>
+  <body class="<%= isAuthenticated ? 'is-authenticated' : 'is-public' %>" data-language="<%= currentLanguage %>">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="site-shell">
+      <% if (isAuthenticated) { %>
+        <%- include('partials/topbar') %>
+      <% } %>
+
+      <main class="page-shell <%= isAuthenticated ? 'page-shell-auth' : '' %>">
+        <%- include('partials/flash') %>
+        <%- body %>
+      </main>
+
+      <%- include('partials/site-footer') %>
+
+      <% if (isAuthenticated) { %>
+        <%- include('partials/bottom-nav') %>
+      <% } %>
+    </div>
+
+    <script src="/scripts/app.js" defer></script>
+    <% pageScripts.filter((scriptPath) => scriptPath !== '/scripts/app.js').forEach((scriptPath) => { %>
+      <script src="<%= scriptPath %>" defer></script>
+    <% }) %>
+    <% pageModuleScripts.forEach((scriptPath) => { %>
+      <script type="module" src="<%= scriptPath %>"></script>
+    <% }) %>
+  </body>
+</html>

@@ -1,0 +1,92 @@
+<% layout('layout') %>
+
+<section class="auth-shell">
+  <article class="auth-card" data-reveal>
+    <div class="auth-copy">
+      <span class="eyebrow"><%= t('OTP verification') %></span>
+      <h1><%= t('Confirm the 6-digit code sent to {phone}.', { phone: maskedPhone }) %></h1>
+      <p><%= verifyDescription %></p>
+    </div>
+
+    <% if (otpMode === 'firebase') { %>
+      <div class="otp-hint-card firebase-info-card">
+        <strong><%= t('Firebase secure OTP') %></strong>
+        <p><%= t('This step uses Firebase Phone Auth. A quick security check may appear before the SMS is sent.') %></p>
+      </div>
+
+      <div
+        class="firebase-otp-shell"
+        data-firebase-otp-shell
+        data-phone="<%= pendingAuth.phone %>"
+        data-phone-e164="<%= phoneE164 %>"
+        data-purpose="<%= pendingAuth.purpose %>"
+        data-cooldown="<%= resendCooldownSeconds %>"
+      >
+        <div id="firebase-recaptcha" class="firebase-recaptcha"></div>
+        <p class="firebase-otp-status" data-firebase-status>
+          <%= t('Preparing secure verification...') %>
+        </p>
+
+        <form class="auth-form" action="<%= verifyAction %>" method="POST" data-firebase-otp-form>
+          <input type="hidden" name="firebaseIdToken" value="" data-firebase-id-token />
+
+          <label>
+            <span><%= t('OTP code') %></span>
+            <input
+              type="text"
+              name="code"
+              inputmode="numeric"
+              maxlength="6"
+              placeholder="000000"
+              required
+              data-firebase-code
+            />
+          </label>
+
+          <button class="primary-button wide-button" type="submit" data-firebase-submit>
+            <%= t('Verify and continue') %>
+          </button>
+        </form>
+
+        <div class="otp-actions">
+          <button class="ghost-button" type="button" data-firebase-resend><%= t('Resend OTP') %></button>
+          <p class="otp-timer" data-countdown="<%= resendCooldownSeconds %>">
+            <%= t('You can request a new code in') %> <span><%= resendCooldownSeconds %></span>s
+          </p>
+        </div>
+      </div>
+    <% } else { %>
+      <% if (devOtp) { %>
+        <div class="otp-hint-card">
+          <strong><%= t('Demo OTP') %></strong>
+          <p><%- t('Use {otp} ', { otp: `<span>${devOtp}</span>` }) %></p>
+        </div>
+      <% } %>
+
+      <form class="auth-form" action="<%= verifyAction %>" method="POST">
+        <label>
+          <span><%= t('OTP code') %></span>
+          <input type="text" name="code" inputmode="numeric" maxlength="6" placeholder="000000" required />
+        </label>
+
+        <button class="primary-button wide-button" type="submit"><%= t('Verify and continue') %></button>
+      </form>
+
+      <div class="otp-actions">
+        <form action="/otp/resend" method="POST">
+          <button class="ghost-button" type="submit"><%= t('Resend OTP') %></button>
+        </form>
+        <p class="otp-timer" data-countdown="<%= resendCooldownSeconds %>">
+          <%= t('You can request a new code in') %> <span><%= resendCooldownSeconds %></span>s
+        </p>
+      </div>
+    <% } %>
+
+    <% if (pendingAuth.purpose === 'password_reset') { %>
+      <div class="auth-inline-links">
+        <a href="/forgot-password"><%= t('Start over') %></a>
+        <a href="/login"><%= t('Back to login') %></a>
+      </div>
+    <% } %>
+  </article>
+</section>
