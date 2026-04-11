@@ -150,6 +150,11 @@ router.get('/dashboard', isAuthenticated, async (req, res) => {
     .filter((transaction) => transaction.type === 'transfer_out')
     .reduce((total, transaction) => total + transaction.amount, 0);
 
+  
+  const balanceVerifiedAt = req.session.balanceVerifiedAt || null;
+  const isBalanceVisible =
+    balanceVerifiedAt && Date.now() -balanceVerifiedAt < 5 * 60 * 1000;
+
   res.render('dashboard', {
     pageTitle: 'Home',
     activeTab: 'home',
@@ -158,7 +163,53 @@ router.get('/dashboard', isAuthenticated, async (req, res) => {
     securityStrip,
     monthlyInflow,
     monthlyOutflow,
+    balanceVerifiedAt,
+    isBalanceVisible,
   });
+});
+
+// ✅ Balance verify route
+router.post('/dashboard/verify-balance', isAuthenticated, async (req, res) => {
+  try {
+    const password = String(req.body.password || '');
+
+    if (!password) {
+      return res.status(400).json({ ok: false, message: 'Please enter your password.' });
+    }
+
+    const user = await User.findById(req.session.userId);
+
+    if (!user) {
+      return res.status(404).json({ ok: false, message: 'User not found.' });
+    }
+
+    if (!user.passwordHash) {
+      return res.status(400).json({
+        ok: false,
+        message: 'No password set. Please set a password from Profile first.',
+      });
+    }
+
+    const isValid = verifyPassword(password, user.passwordHash);
+
+    if (!isValid) {
+      return res.status(401).json({ ok: false, message: 'Incorrect password. Please try again.' });
+    }
+
+    req.session.balanceVerifiedAt = Date.now();
+    await req.session.save();
+
+    return res.json({ ok: true });
+  } catch (err) {
+    console.error('Balance verify error:', err.message);
+    return res.status(500).json({ ok: false, message: 'Something went wrong. Try again.' });
+  }
+});
+
+// ✅ Hide balance route
+router.get('/dashboard/hide-balance', isAuthenticated, (req, res) => {
+  req.session.balanceVerifiedAt = null;
+  req.session.save(() => res.redirect('/dashboard'));
 });
 
 router.get('/payments', isAuthenticated, async (req, res) => {
@@ -346,6 +397,35 @@ router.get('/transactions', isAuthenticated, async (req, res) => {
     pageScripts: ['/scripts/app.js'],
     ...state,
   });
+});
+
+// ✅ Balance password verify — client side reveal ke liye
+router.post('/verify-balance-password', isAuthenticated, async (req, res) => {
+  try {
+    const password = String(req.body.password || '').trim();
+
+    if (!password) {
+      return res.status(400).json({ ok: false, message: 'Please enter your password.' });
+    }
+
+    const user = await User.findById(req.session.userId);
+
+    if (!user || !user.passwordHash) {
+      return res.status(400).json({ ok: false, message: 'No password set on this account.' });
+    }
+
+    const isValid = verifyPassword(password, user.passwordHash);
+
+    if (!isValid) {
+      return res.status(401).json({ ok: false, message: 'Incorrect password. Please try again.' });
+    }
+
+    return res.json({ ok: true });
+
+  } catch (err) {
+    console.error('Verify balance password error:', err.message);
+    return res.status(500).json({ ok: false, message: 'Something went wrong. Try again.' });
+  }
 });
 
 module.exports = router;

@@ -6,7 +6,7 @@
     <h1><%= statusCode %></h1>
     <p><%= message %></p>
     <div class="hero-actions">
-      <a class="primary-button" href="<%= isAuthenticated ? '/dashboard' : '/' %>">Go back</a>
+      <a class="primary-button" href="<%= locals.isAuthenticated ? '/dashboard' : '/' %>">Go back</a>
     </div>
   </article>
 </section>

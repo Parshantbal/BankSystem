@@ -8,102 +8,69 @@
 
   <div class="dual-grid">
     <article class="surface-card" data-reveal>
-      <span class="eyebrow"><%= t('Account details') %></span>
-      <h2><%= user.fullName %></h2>
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow"><%= t('Account') %></span>
+          <h2><%= t('Your details') %></h2>
+        </div>
+      </div>
       <div class="detail-stack">
         <div class="detail-row">
-          <span><%= t('Phone') %></span>
-          <strong><%= user.phone %></strong>
+          <strong><%= t('Full name') %></strong>
+          <span><%= currentUser.fullName %></span>
         </div>
         <div class="detail-row">
-          <span><%= t('Email') %></span>
-          <strong><%= user.email || t('Not added') %></strong>
+          <strong><%= t('Phone') %></strong>
+          <span><%= currentUser.phone %></span>
+        </div>
+        <% if (currentUser.email) { %>
+        <div class="detail-row">
+          <strong><%= t('Email') %></strong>
+          <span><%= currentUser.email %></span>
+        </div>
+        <% } %>
+        <div class="detail-row">
+          <strong><%= t('Member since') %></strong>
+          <span><%= formatDate(currentUser.createdAt) %></span>
         </div>
         <div class="detail-row">
-          <span><%= t('Status') %></span>
-          <strong><%= user.status %></strong>
+          <strong><%= t('Last login') %></strong>
+          <span><%= formatDate(currentUser.lastLoginAt) %></span>
         </div>
         <div class="detail-row">
-          <span><%= t('Verified') %></span>
-          <strong><%= user.phoneVerified ? t('Yes') : t('No') %></strong>
-        </div>
-        <div class="detail-row">
-          <span><%= t('Language') %></span>
-          <strong><%= user.preferredLanguage %></strong>
+          <strong><%= t('Account status') %></strong>
+          <span><%= currentUser.status %></span>
         </div>
       </div>
     </article>
 
-    <article class="surface-card" data-reveal>
-      <span class="eyebrow"><%= t('Protection summary') %></span>
-      <h2><%= t('Security posture') %></h2>
-      <div class="detail-stack">
-        <div class="detail-row">
-          <span><%= t('Trusted devices') %></span>
-          <strong><%= devices.length %></strong>
+    <div class="profile-side-stack">
+      <article class="surface-card" data-reveal>
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow"><%= t('Wallet') %></span>
+            <h2><%= t('Balance') %></h2>
+          </div>
         </div>
-        <div class="detail-row">
-          <span><%= t('Card status') %></span>
-          <strong><%= card.isFrozen ? t('Frozen') : t('Active') %></strong>
+        <p class="profile-balance-value"><%= formatCurrency(currentUser.walletBalance) %></p>
+        <a class="ghost-button wide-button profile-balance-link" href="/payments">
+          <%= t('Go to Payments') %>
+        </a>
+      </article>
+
+      <article class="surface-card profile-reward-card" data-reveal>
+        <div class="profile-reward-head">
+          <div>
+            <span class="eyebrow profile-reward-eyebrow"><%= t('Rewards') %></span>
+            <h2 class="profile-reward-title"><%= t('My Scratch Cards') %></h2>
+            <p class="profile-reward-copy"><%= t('Earn cashback on every transfer above 200.') %></p>
+          </div>
+          <div class="profile-reward-icon">Rewards</div>
         </div>
-        <div class="detail-row">
-          <span><%= t('Flagged activity') %></span>
-          <strong><%= flaggedCount %></strong>
-        </div>
-        <div class="detail-row">
-          <span><%= t('Last login') %></span>
-          <strong><%= formatDate(user.lastLoginAt || user.updatedAt) %></strong>
-        </div>
-      </div>
-    </article>
+        <a href="/scratch-cards" class="profile-reward-link">
+          <%= t('View My Scratch Cards') %> ->
+        </a>
+      </article>
+    </div>
   </div>
-
-  <div class="dual-grid">
-    <article class="surface-card" data-reveal>
-      <span class="eyebrow"><%= t('Your QR code') %></span>
-      <h2><%= t('Receive profile and wallet details faster') %></h2>
-      <div class="qr-card">
-        <img class="qr-code-image" src="<%= qrCodeDataUrl %>" alt="SafeBank profile QR code" />
-        <p><%= t('Share this QR to quickly identify your SafeBank account profile and wallet contact details.') %></p>
-      </div>
-    </article>
-
-    <article class="surface-card" data-reveal>
-      <span class="eyebrow"><%= t('Language') %></span>
-      <h2><%= t('Choose your app language') %></h2>
-      <form class="stacked-form" action="/profile/language" method="POST">
-        <label>
-          <span><%= t('Preferred language') %></span>
-          <select name="language">
-            <% languageOptions.forEach((language) => { %>
-              <option value="<%= language.value %>" <%= user.preferredLanguage === language.value ? 'selected' : '' %>>
-                <%= language.label %>
-              </option>
-            <% }) %>
-          </select>
-        </label>
-        <button class="primary-button wide-button" type="submit"><%= t('Update language') %></button>
-      </form>
-    </article>
-  </div>
-
-  <article class="surface-card" data-reveal>
-    <span class="eyebrow"><%= t('Password access') %></span>
-    <h2><%= t('Set or change your login password') %></h2>
-    <form class="stacked-form password-grid" action="/profile/password" method="POST">
-      <label>
-        <span><%= t('Current password') %></span>
-        <input type="password" name="currentPassword" placeholder="<%= t('Enter current password') %>" minlength="6" required />
-      </label>
-      <label>
-        <span><%= t('New password') %></span>
-        <input type="password" name="password" placeholder="<%= t('Create a password') %>" minlength="6" required />
-      </label>
-      <label>
-        <span><%= t('Confirm password') %></span>
-        <input type="password" name="confirmPassword" placeholder="<%= t('Confirm password') %>" minlength="6" required />
-      </label>
-      <button class="primary-button" type="submit"><%= t('Save password') %></button>
-    </form>
-  </article>
 </section>

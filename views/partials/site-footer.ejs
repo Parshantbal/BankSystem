@@ -4,30 +4,41 @@
       <span class="eyebrow"><%= t('SafeBank promise') %></span>
       <h2><%= t('Digital money control with a stronger front door and calmer design.') %></h2>
       <p>
-        SafeBank now supports password login, OTP fallback, face lock on trusted devices, quick panic controls,
-        profile QR sharing, and visible security status without hiding important actions.
+        SafeBank now supports password login, OTP fallback, face lock on trusted
+        devices, quick panic controls, profile QR sharing, and visible security
+        status without hiding important actions.
       </p>
     </div>
 
     <div class="footer-grid">
+
       <div class="footer-column">
-      <strong><%= t('Secure access') %></strong>
-      <a href="/login"><%= t('Phone + password login') %></a>
-      <a href="/face-login"><%= t('Trusted face lock') %></a>
-      <a href="/login"><%= t('Firebase OTP backup') %></a>
-    </div>
+        <strong><%= t('Secure access') %></strong>
+        <% if (isAuthenticated) { %>
+          <a href="/security"><%= t('Security centre') %></a>
+          <a href="/security"><%= t('Trusted face lock') %></a>
+          <a href="/security"><%= t('Manage devices') %></a>
+        <% } else { %>
+          <a href="/login"><%= t('Phone + password login') %></a>
+          <a href="/face-login"><%= t('Trusted face lock') %></a>
+          <a href="/login"><%= t('OTP backup login') %></a>
+        <% } %>
+      </div>
+
       <div class="footer-column">
         <strong><%= t('Money controls') %></strong>
         <a href="<%= isAuthenticated ? '/payments' : '/signup' %>"><%= t('Add money') %></a>
         <a href="<%= isAuthenticated ? '/payments' : '/signup' %>"><%= t('Send to users') %></a>
         <a href="<%= isAuthenticated ? '/security' : '/signup' %>"><%= t('Freeze and protect') %></a>
       </div>
+
       <div class="footer-column">
         <strong><%= t('Why it feels better') %></strong>
         <span><%= t('Primary blue identity') %></span>
         <span><%= t('Balance-first dashboard') %></span>
         <span><%= t('Security visible on home') %></span>
       </div>
+
     </div>
   </div>
 </footer>

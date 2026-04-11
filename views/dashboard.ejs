@@ -1,39 +1,143 @@
 <% layout('layout') %>
 
 <section class="content-grid">
+
+  <%# ── BALANCE CARD ──────────────────────────────────────────── %>
   <article class="balance-card" data-reveal>
     <div>
       <span class="eyebrow"><%= t('Available balance') %></span>
-      <h1><%= formatCurrency(user.walletBalance) %></h1>
+
+      <%# — Hidden state (default) %>
+      <div id="balHidden">
+        <h1 class="bal-dots">• • • • • •</h1>
+        <button class="bal-show-btn" type="button" data-balance-open>
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <%= t('Show balance') %>
+        </button>
+      </div>
+
+      <%# — Revealed state %>
+      <div id="balShown" hidden>
+        <h1 id="balAmount"><%= formatCurrency(user.walletBalance) %></h1>
+        <button class="bal-hide-btn" type="button" data-balance-hide>
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+            <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+            <line x1="1" y1="1" x2="23" y2="23"/>
+          </svg>
+          <%= t('Hide') %>
+        </button>
+      </div>
+
       <p><%= t('Money first. Security close behind. That is the SafeBank home experience.') %></p>
     </div>
+
     <div class="balance-card-metrics">
       <div>
         <small><%= t('30-day inflow') %></small>
-        <strong><%= formatCurrency(monthlyInflow) %></strong>
+        <strong id="metHiddenIn"  class="bal-metric-dot">••••</strong>
+        <strong id="metShownIn" hidden><%= formatCurrency(monthlyInflow) %></strong>
       </div>
       <div>
         <small><%= t('30-day outflow') %></small>
-        <strong><%= formatCurrency(monthlyOutflow) %></strong>
+        <strong id="metHiddenOut" class="bal-metric-dot">••••</strong>
+        <strong id="metShownOut" hidden><%= formatCurrency(monthlyOutflow) %></strong>
       </div>
     </div>
   </article>
 
-  <section class="quick-actions surface-card" data-reveal>
-    <div class="section-heading">
+  <%# ── QUICK ACTIONS ─────────────────────────────────────────── %>
+  <section class="surface-card qa-section" data-reveal>
+    <div class="qa-header">
       <div>
-        <span class="eyebrow"><%= t('Quick actions') %></span>
-        <h2><%= t('Move fast') %></h2>
+        <span class="eyebrow"><%= t('What do you want to do?') %></span>
+        <h2 class="qa-title"><%= t('Your money, your move.') %></h2>
       </div>
+      <span class="qa-badge">4 actions</span>
     </div>
-    <div class="action-grid">
-      <a class="action-chip" href="/payments"><%= t('Add money') %></a>
-      <a class="action-chip" href="/payments"><%= t('Send money') %></a>
-      <a class="action-chip" href="/security"><%= t('Freeze card') %></a>
-      <a class="action-chip" href="/security"><%= t('Virtual card') %></a>
+    <div class="qa-grid">
+
+      <a class="qa-card qa-card--blue" href="/payments">
+        <div class="qa-card-inner">
+          <div class="qa-icon-bg qa-icon-bg--blue">
+            <svg width="20" height="20" fill="none" stroke="#fff" stroke-width="2.2" viewBox="0 0 24 24">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </div>
+          <div class="qa-text">
+            <span class="qa-label"><%= t('Add money') %></span>
+            <span class="qa-sub"><%= t('Top up wallet') %></span>
+          </div>
+        </div>
+        <div class="qa-chevron">›</div>
+        <div class="qa-glow qa-glow--blue"></div>
+      </a>
+
+      <a class="qa-card qa-card--green" href="/payments">
+        <div class="qa-card-inner">
+          <div class="qa-icon-bg qa-icon-bg--green">
+            <svg width="20" height="20" fill="none" stroke="#fff" stroke-width="2.2" viewBox="0 0 24 24">
+              <line x1="22" y1="2" x2="11" y2="13"/>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+          </div>
+          <div class="qa-text">
+            <span class="qa-label"><%= t('Send money') %></span>
+            <span class="qa-sub"><%= t('Transfer funds') %></span>
+          </div>
+        </div>
+        <div class="qa-chevron">›</div>
+        <div class="qa-glow qa-glow--green"></div>
+      </a>
+
+      <a class="qa-card <%= card && card.isFrozen ? 'qa-card--danger' : 'qa-card--amber' %>" href="/security">
+        <div class="qa-card-inner">
+          <div class="qa-icon-bg <%= card && card.isFrozen ? 'qa-icon-bg--danger' : 'qa-icon-bg--amber' %>">
+            <svg width="20" height="20" fill="none" stroke="#fff" stroke-width="2.2" viewBox="0 0 24 24">
+              <rect x="2" y="5" width="20" height="14" rx="2"/>
+              <line x1="2" y1="10" x2="22" y2="10"/>
+              <% if (card && card.isFrozen) { %>
+                <line x1="8" y1="15" x2="16" y2="15"/>
+              <% } %>
+            </svg>
+          </div>
+          <div class="qa-text">
+            <span class="qa-label"><%= card && card.isFrozen ? t('Unfreeze card') : t('Freeze card') %></span>
+            <span class="qa-sub"><%= card && card.isFrozen ? t('Card is frozen') : t('Lock instantly') %></span>
+            <% if (card && card.isFrozen) { %>
+              <span class="qa-frozen-tag">● Frozen</span>
+            <% } %>
+          </div>
+        </div>
+        <div class="qa-chevron">›</div>
+        <div class="qa-glow <%= card && card.isFrozen ? 'qa-glow--danger' : 'qa-glow--amber' %>"></div>
+      </a>
+
+      <a class="qa-card qa-card--purple" href="/security">
+        <div class="qa-card-inner">
+          <div class="qa-icon-bg qa-icon-bg--purple">
+            <svg width="20" height="20" fill="none" stroke="#fff" stroke-width="2.2" viewBox="0 0 24 24">
+              <rect x="2" y="5" width="20" height="14" rx="2"/>
+              <line x1="2" y1="10" x2="22" y2="10"/>
+              <line x1="6" y1="15" x2="10" y2="15"/>
+            </svg>
+          </div>
+          <div class="qa-text">
+            <span class="qa-label"><%= t('Virtual card') %></span>
+            <span class="qa-sub"><%= t('Safe online pay') %></span>
+          </div>
+        </div>
+        <div class="qa-chevron">›</div>
+        <div class="qa-glow qa-glow--purple"></div>
+      </a>
+
     </div>
   </section>
 
+  <%# ── SECURITY STRIP ─────────────────────────────────────────── %>
   <section class="security-strip security-strip-<%= securityStrip.tone %>" data-reveal>
     <div>
       <strong><%= securityStrip.title %></strong>
@@ -42,6 +146,7 @@
     <a class="ghost-button" href="/security"><%= t('Open Security') %></a>
   </section>
 
+  <%# ── SUMMARY ROW ─────────────────────────────────────────────── %>
   <section class="summary-row">
     <article class="summary-card" data-reveal>
       <span><%= t('Trusted devices') %></span>
@@ -57,6 +162,55 @@
     </article>
   </section>
 
+  <%# ── COMMUNITY CARD ──────────────────────────────────────────── %>
+  <section class="surface-card community-card" data-reveal>
+    <div class="community-top">
+      <div>
+        <span class="eyebrow"><%= t('SafeBank community') %></span>
+        <h2 class="community-count" id="sbUserCount">0</h2>
+        <p class="community-sub"><%= t('verified members') %></p>
+      </div>
+      <div class="community-live-badge">
+        <span class="community-live-dot"></span>
+        <%= t('Growing') %>
+      </div>
+    </div>
+    <div class="community-stats">
+      <div class="community-stat">
+        <span><%= t('Transfers today') %></span>
+        <strong id="sbTxCount">0</strong>
+      </div>
+      <div class="community-stat">
+        <span><%= t('Secured accounts') %></span>
+        <strong>94%</strong>
+      </div>
+      <div class="community-stat">
+        <span><%= t('Uptime') %></span>
+        <strong class="community-uptime">99.9%</strong>
+      </div>
+    </div>
+    <div class="community-chart-wrap">
+      <p class="community-chart-label"><%= t('Weekly new members') %></p>
+      <div class="community-bars" id="sbBars"></div>
+      <div class="community-days">
+        <span>Mon</span><span>Tue</span><span>Wed</span>
+        <span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+      </div>
+    </div>
+    <div class="community-footer">
+      <div class="community-avatars">
+        <span class="community-avatar community-avatar--sky">RK</span>
+        <span class="community-avatar community-avatar--sage">PS</span>
+        <span class="community-avatar community-avatar--violet">AM</span>
+        <span class="community-avatar community-avatar--more">+</span>
+      </div>
+      <span class="community-new-today">
+        <%= t('Join') %> <strong id="sbNewToday">0</strong> <%= t('new members today') %>
+      </span>
+    </div>
+  </section>
+
+  <%# ── RECENT ACTIVITY ─────────────────────────────────────────── %>
   <section class="surface-card" data-reveal>
     <div class="section-heading">
       <div>
@@ -68,6 +222,7 @@
     <%- include('partials/transaction-list', { decoratedTransactions: decoratedTransactions.slice(0, 5) }) %>
   </section>
 
+  <%# ── PANIC CONTROLS ──────────────────────────────────────────── %>
   <section class="surface-card" data-reveal>
     <div class="section-heading">
       <div>
@@ -84,4 +239,76 @@
       <a class="ghost-button" href="/security"><%= t('Manage virtual card') %></a>
     </div>
   </section>
+
 </section>
+
+<%# ══════════════════════════════════════════════════════════════════
+    BALANCE PASSWORD MODAL
+══════════════════════════════════════════════════════════════════ %>
+<div id="balOverlay">
+  <div id="balModal">
+
+    <div class="bm-bar"></div>
+
+    <%# Header %>
+    <div class="bm-header">
+      <div class="bm-icon-wrap">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <rect x="3" y="11" width="18" height="11" rx="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      </div>
+      <div>
+        <span class="eyebrow">Security check</span>
+        <h3 class="bm-title"><%= t('Confirm your password') %></h3>
+      </div>
+    </div>
+
+    <p class="bm-desc"><%= t('Enter your account password to view your balance.') %></p>
+
+    <%# Password input %>
+    <label class="bm-label" for="bmPwInput"><%= t('Password') %></label>
+    <div class="bm-input-row">
+      <input
+        type="password"
+        id="bmPwInput"
+        placeholder="••••••••"
+        autocomplete="current-password"
+      />
+      <button type="button" id="bmEyeBtn" class="bm-eye" data-balance-eye>
+        <svg id="bmEyeOpen" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+        <svg id="bmEyeShut" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" hidden>
+          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+          <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+          <line x1="1" y1="1" x2="23" y2="23"/>
+        </svg>
+      </button>
+    </div>
+
+    <p id="bmErr" class="bm-err"></p>
+
+    <button id="bmBtn" class="primary-button wide-button bm-submit" type="button" data-balance-submit>
+      <svg class="button-icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
+      <%= t('Show my balance') %>
+    </button>
+
+    <button class="ghost-button wide-button bm-cancel" type="button" data-balance-close>
+      <%= t('Cancel') %>
+    </button>
+
+  </div>
+</div>
+
+<%# ══════════════════════════════════════════════════════════════════
+    STYLES
+══════════════════════════════════════════════════════════════════ %>
+
+<%# ══════════════════════════════════════════════════════════════════
+    SCRIPTS
+══════════════════════════════════════════════════════════════════ %>
+

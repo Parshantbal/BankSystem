@@ -31,7 +31,7 @@
           <h2><%= t('Transfer to a registered phone number') %></h2>
         </div>
       </div>
-      <form class="stacked-form" action="/wallet/transfer" method="POST">
+      <form class="stacked-form" action="/wallet/transfer" method="POST" data-transfer-guard-form>
         <input type="hidden" name="redirectTo" value="/payments" />
         <label>
           <span><%= t('Receiver phone number') %></span>
@@ -51,12 +51,39 @@
 
   <section class="surface-card" data-reveal>
     <div class="section-heading">
-        <div>
-          <span class="eyebrow"><%= t('Payment activity') %></span>
-          <h2><%= t('Recent payment actions') %></h2>
-        </div>
+      <div>
+        <span class="eyebrow"><%= t('Payment activity') %></span>
+        <h2><%= t('Recent payment actions') %></h2>
+      </div>
       <span class="mini-pill"><%= formatCurrency(user.walletBalance) %> <%= t('available') %></span>
     </div>
     <%- include('partials/transaction-list', { decoratedTransactions }) %>
   </section>
 </section>
+
+<div id="scOverlay" class="sc-overlay">
+  <div id="scModal" class="sc-modal">
+    <button type="button" class="sc-close-btn" data-scratch-close>x</button>
+
+    <div class="sc-modal-head">
+      <div class="sc-modal-gift">Reward</div>
+      <h2>You earned a scratch card!</h2>
+      <p>Scratch below to reveal your reward</p>
+    </div>
+
+    <div class="sc-card-stage">
+      <div id="scResult" class="sc-result"></div>
+      <canvas id="scCanvas" class="sc-canvas"></canvas>
+    </div>
+
+    <div id="scFooter" class="sc-footer" hidden>
+      <div id="scClaimWrap" class="sc-claim-wrap" hidden>
+        <button id="scClaimBtn" type="button" class="sc-claim-btn" data-scratch-claim>
+          Add Cashback to Wallet
+        </button>
+      </div>
+      <div id="scClaimedMsg" class="sc-claimed-msg" hidden></div>
+      <button type="button" class="sc-close-footer-btn" data-scratch-close>Close</button>
+    </div>
+  </div>
+</div>

@@ -7,10 +7,10 @@ const OTP_RESEND_COOLDOWN_SECONDS = 30;
 const OTP_EXPIRY_MS = OTP_EXPIRY_MINUTES * 60 * 1000;
 const MAX_ATTEMPTS = 5;
 
-// { "email:purpose" -> { code, expiresAt, attempts, lastSentAt } }
+
 const otpStore = new Map();
 
-// ─── Nodemailer setup ─────────────────────────────────────────────────────────
+
 
 function createTransporter() {
   return nodemailer.createTransport({
@@ -24,9 +24,10 @@ function createTransporter() {
   });
 }
 
-// ─── Email bhejo ──────────────────────────────────────────────────────────────
+
 
 async function sendOtpEmail(email, otp, purpose) {
+  console.log('OTP recipient:', email);
   const purposeLabels = {
     signup: 'complete your signup',
     login: 'log in to your account',
@@ -61,13 +62,7 @@ async function sendOtpEmail(email, otp, purpose) {
   });
 }
 
-// ─── Public API — same shape jo auth.js expect karta hai ─────────────────────
 
-/**
- * OTP generate karo aur email bhejo.
- * auth.js call karta hai: sendOtp({ phone, purpose })
- * Hum email bhi accept karte hain: sendOtp({ email, purpose })
- */
 async function sendOtp({ phone, email, purpose }) {
   const recipient = email;
 
@@ -78,7 +73,7 @@ async function sendOtp({ phone, email, purpose }) {
   const key = `${recipient}:${purpose}`;
   const existing = otpStore.get(key);
 
-  // Resend cooldown check
+  
   if (existing && existing.lastSentAt) {
     const secondsSinceLast = (Date.now() - existing.lastSentAt) / 1000;
     if (secondsSinceLast < OTP_RESEND_COOLDOWN_SECONDS) {
@@ -98,16 +93,12 @@ async function sendOtp({ phone, email, purpose }) {
   await sendOtpEmail(recipient, otp, purpose);
 
   return {
-    otp: process.env.NODE_ENV !== 'production' ? otp : null, // dev mein screen pe dikhao
+    otp: null, 
     deliveryMode: 'email',
   };
 }
 
-/**
- * OTP verify karo.
- * auth.js call karta hai: verifyOtp({ phone, purpose, code })
- * Hum email bhi accept karte hain: verifyOtp({ email, purpose, code })
- */
+
 function verifyOtp({ phone, email, purpose, code }) {
   const recipient = email;
 

@@ -9,6 +9,7 @@ const helmet = require('helmet');
 const mongoose = require('mongoose');
 const MongoStore = require('connect-mongo').default;
 
+
 const AppError = require('./util/AppError');
 const { attachCurrentUser } = require('./middleware');
 const { getFirebaseClientConfig, isFirebaseOtpEnabled } = require('./util/emailotp');
@@ -21,6 +22,8 @@ const authRoutes = require('./routes/auth');
 const pageRoutes = require('./routes/pages');
 const walletRoutes = require('./routes/wallet');
 const securityRoutes = require('./routes/security');
+const scratchCardRoutes = require('./routes/scratchCard');
+const aiRoutes = require('./routes/ai'); // ✅ import yahan
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -50,6 +53,9 @@ app.use(
 app.use(express.urlencoded({ extended: true, limit: '2mb' }));
 app.use(express.json({ limit: '15mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
 
 app.use(
   session({
@@ -99,6 +105,8 @@ app.use('/', authRoutes);
 app.use('/', pageRoutes);
 app.use('/wallet', walletRoutes);
 app.use('/security', securityRoutes);
+app.use('/', scratchCardRoutes);
+app.use('/', aiRoutes); 
 
 app.use((req, res, next) => {
   next(new AppError('Page not found.', 404));
@@ -117,6 +125,7 @@ app.use((error, req, res, next) => {
     activeTab: '',
     statusCode,
     message,
+    isAuthenticated: res.locals.isAuthenticated || false,
   });
 });
 

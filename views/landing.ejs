@@ -1,205 +1,353 @@
 <% layout('layout') %>
 
-<section class="landing-hero" data-reveal>
-  <div class="landing-copy">
-    <div class="hero-brand-lockup">
-      <span class="hero-brand-mark">S</span>
-      <div class="hero-brand-text">
-        <strong>SafeBank</strong>
-        <small><%= t('Your Money, Your Control') %></small>
-      </div>
+
+
+
+<nav class="sb-nav">
+  <div class="sb-nav-inner">
+    <a href="/" class="brandmark">SafeBank</a>
+    <div class="sb-nav-links">
+      <a href="#features"><%= t('Features') %></a>
+      <a href="#security"><%= t('Security') %></a>
+      <a href="#how-it-works"><%= t('How It Works') %></a>
+      <a href="#reviews"><%= t('Reviews') %></a>
+    </div>
+    <div class="sb-nav-cta">
+      <a href="/login" class="sb-nav-login"><%= t('Log in') %></a>
+      <a href="/signup" class="primary-button sb-nav-signup"><%= t('Create account') %></a>
+    </div>
+  </div>
+</nav>
+
+<section class="sb-hero">
+  <div class="sb-hero-content">
+    <div class="sb-hero-badge">
+      <span class="sb-live-dot"></span>
+      <%= t('The future of banking is here') %>
     </div>
 
-    <span class="hero-kicker"><%= t('Fast. Secure. Smart Banking.') %></span>
-    <h1><%= t('Control your money instantly.') %></h1>
-    <p>
-      <%= t('Sign up in minutes, see your balance first, send money fast, and keep protection visible at every step.') %>
+    <h1 class="sb-hero-h1">
+      <%= t('Control your money') %><br>
+      <span class="sb-hero-accent"><%= t('instantly.') %></span>
+    </h1>
+
+    <p class="sb-hero-sub">
+      <%= t('Fast account creation, a balance-first home screen, and security features that put you in total control. Built for the modern economy.') %>
     </p>
 
-    <div class="hero-actions">
-      <a class="primary-button" href="/signup"><%= t('Create account') %></a>
-      <a class="ghost-button" href="/login"><%= t('Login') %></a>
+    <div class="sb-hero-actions">
+      <a href="/signup" class="primary-button sb-hero-primary">
+        <%= t('Open an account') %>
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="/login" class="ghost-button"><%= t('Log in to dashboard') %></a>
     </div>
 
-    <p class="hero-helper-note">
-      <%= t('Face login can be enabled after your first secure sign in.') %>
-    </p>
-    <br>
-
-    <div class="hero-trust-grid">
-      <article class="hero-trust-card">
-        <span class="hero-trust-label"><%= t('Bank-grade security') %></span>
-        <strong><%= t('Protection stays visible') %></strong>
-        <p><%= t('OTP, password, face lock, and alerts stay easy to reach.') %></p>
-      </article>
-      <article class="hero-trust-card hero-trust-card-success">
-        <span class="hero-trust-label"><%= t('Simulated compliance') %></span>
-        <strong><%= t('Demo built for trust') %></strong>
-        <p><%= t('A safe project-style banking flow with security-first screens.') %></p>
-      </article>
-      <article class="hero-trust-card">
-        <span class="hero-trust-label"><%= t('Trusted demo flow') %></span>
-        <strong><%= featuredStats.totalUsers %> <%= t('demo users') %></strong>
-        <p><%= t('Fast transfers, balance-first home, and stronger mobile layout.') %></p>
-      </article>
+    <div class="sb-trust-row">
+      <span class="sb-trust-item">
+        <svg width="15" height="15" fill="none" stroke="#1f9a63" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        <%= t('No hidden fees') %>
+      </span>
+      <span class="sb-trust-item">
+        <svg width="15" height="15" fill="none" stroke="#1f9a63" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        <%= t('Setup in 3 minutes') %>
+      </span>
     </div>
   </div>
 
-  <div class="hero-showcase">
-    <div class="showcase-orb showcase-orb-one"></div>
-    <div class="showcase-orb showcase-orb-two"></div>
-
-    <div class="showcase-card showcase-card-main">
-      <div class="showcase-card-top">
-        <span><%= t('Home dashboard') %></span>
-        <span class="showcase-demo-pill"><%= t('Demo preview') %></span>
-      </div>
-
-      <div class="showcase-balance-block">
-        <small><%= t('Available balance') %></small>
-        <h2><%= formatCurrency(54560) %></h2>
-        <p><%= t('Example home layout with balance first, quick actions, and visible security status.') %></p>
-      </div>
-
-      <div class="showcase-action-row">
-        <span><%= t('Add money') %></span>
-        <span><%= t('Send money') %></span>
-        <span><%= t('Virtual card') %></span>
-      </div>
-
-      <div class="showcase-security-strip">
-        <strong><%= t('Security visible on home') %></strong>
-        <p><%= t('Users see protection status before they start moving money.') %></p>
-      </div>
-
-      <div class="showcase-feed">
-        <article class="showcase-feed-item">
-          <div>
-            <strong><%= t('Incoming transfer') %></strong>
-            <small><%= t('Demo data only') %></small>
+  <div class="sb-hero-visual">
+    <div class="sb-phone-glow"></div>
+    <div class="sb-phone-wrap">
+      <%# Phone mockup — dashboard preview %>
+      <div class="sb-phone">
+        <div class="sb-phone-notch"></div>
+        <div class="sb-phone-screen">
+          <div class="sb-app-topbar">
+            <span class="sb-app-greeting">Good morning, User</span>
+            <div class="sb-app-avatar">U</div>
           </div>
-          <span class="showcase-amount positive">+<%= formatCurrency(2500) %></span>
-        </article>
-        <article class="showcase-feed-item showcase-feed-item-alert">
-          <div>
-            <strong><%= t('Suspicious activity flagged') %></strong>
-            <small><%= t('Inline risk badge on the transaction list') %></small>
+          <div class="sb-app-balance-card">
+            <small>Account Balance</small>
+            <h2><%= formatCurrency(54560) %></h2>
+            <span>USD</span>
           </div>
-          <span class="showcase-alert-pill"><%= t('Alert') %></span>
-        </article>
-      </div>
-
-      <p class="showcase-demo-note"><%= t('Preview uses sample values to show the product layout.') %></p>
-    </div>
-
-    <div class="showcase-card showcase-card-support showcase-card-support-security">
-      <span class="showcase-mini-label"><%= t('One-tap control') %></span>
-      <strong><%= t('Freeze card in one tap') %></strong>
-      <p><%= t('Fast protection if the user wants to pause card activity immediately.') %></p>
-    </div>
-
-    <div class="showcase-card showcase-card-support showcase-card-support-virtual">
-      <span class="showcase-mini-label"><%= t('Safer spending') %></span>
-      <strong><%= t('Virtual card ready') %></strong>
-      <p><%= t('Fresh masked card details for cleaner online payments.') %></p>
-    </div>
-  </div>
-</section>
-
-<section class="landing-section" data-reveal>
-  <div class="section-copy">
-    <span class="eyebrow"><%= t('Features') %></span>
-    <h2><%= t('Everything important stays close.') %></h2>
-    <p><%= t('A cleaner home screen with money first, actions next, and less clutter.') %></p>
-  </div>
-
-  <div class="landing-grid landing-grid-features">
-    <article class="feature-card">
-      <span class="feature-icon">01</span>
-      <h3><%= t('Balance-first home') %></h3>
-      <p><%= t('Users see money first instead of hunting through menus.') %></p>
-    </article>
-    <article class="feature-card">
-      <span class="feature-icon">02</span>
-      <h3><%= t('Fast payments') %></h3>
-      <p><%= t('Add money, send money, and view recent activity from one flow.') %></p>
-    </article>
-    <article class="feature-card">
-      <span class="feature-icon">03</span>
-      <h3><%= t('Clear security controls') %></h3>
-      <p><%= t('Freeze card, face lock, and risk alerts stay visible and easy to use.') %></p>
-    </article>
-  </div>
-</section>
-
-<section class="landing-section" data-reveal>
-  <div class="section-copy">
-    <span class="eyebrow"><%= t('Security') %></span>
-    <h2><%= t('Protection is part of the product, not hidden in settings.') %></h2>
-    <p><%= t('SafeBank keeps safety controls close to the actions that matter most.') %></p>
-  </div>
-
-  <div class="security-showcase">
-    <article class="security-panel security-panel-primary">
-      <span class="security-label"><%= t('SafeBank Security Center') %></span>
-      <h3><%= t('One place for card control, flagged activity, and trusted device review.') %></h3>
-      <div class="security-checklist">
-        <span><%= t('Freeze or unfreeze card instantly') %></span>
-        <span><%= t('Review suspicious transactions inline') %></span>
-        <span><%= t('Manage face lock and device access') %></span>
-      </div>
-    </article>
-
-    <div class="security-note-grid">
-      <article class="security-note-card">
-        <span class="security-label"><%= t('Alert design') %></span>
-        <strong><%= t('Red is reserved for danger only') %></strong>
-        <p><%= t('Warnings stay sharp and easy to notice across the app.') %></p>
-      </article>
-      <article class="security-note-card">
-        <span class="security-label"><%= t('Login flow') %></span>
-        <strong><%= t('Password first, OTP fallback') %></strong>
-        <p><%= t('Users get a cleaner sign-in path with secure recovery when needed.') %></p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="landing-section" data-reveal>
-  <div class="section-copy">
-    <span class="eyebrow"><%= t('Trust') %></span>
-    <h2><%= t('A stronger demo feels more believable.') %></h2>
-    <p><%= t('Clear trust signals help the product feel serious from the first view.') %></p>
-  </div>
-
-  <div class="trust-grid">
-    <article class="trust-card testimonial-card">
-      <p><%= t('"The balance-first layout and visible security strip make it feel closer to a real banking app."') %></p>
-      <strong><%= t('Product demo review') %></strong>
-      <span><%= t('Early viewer feedback') %></span>
-    </article>
-    <article class="trust-card testimonial-card">
-      <p><%= t('"The blue brand system is cleaner now, and the first screen finally feels focused."') %></p>
-      <strong><%= t('Design review note') %></strong>
-      <span><%= t('UI direction feedback') %></span>
-    </article>
-    <article class="trust-card trust-card-stats">
-      <span class="security-label"><%= t('Trust snapshot') %></span>
-      <div class="trust-stat-row">
-        <div class="trust-stat-card">
-          <strong><%= featuredStats.totalUsers %></strong>
-          <span><%= t('demo users') %></span>
-        </div>
-        <div class="trust-stat-card">
-          <strong><%= featuredStats.payoutSpeed %></strong>
-          <span><%= t('transfer speed') %></span>
-        </div>
-        <div class="trust-stat-card">
-          <strong><%= featuredStats.trustScore %></strong>
-          <span><%= t('positive trust score') %></span>
+          <div class="sb-app-txn-label">Recent Transaction History</div>
+          <div class="sb-app-txn-list">
+            <div class="sb-app-txn">
+              <div>
+                <strong>Wallet Transfer</strong>
+                <small>Today</small>
+              </div>
+              <span class="sb-txn-pos">+<%= formatCurrency(11000) %></span>
+            </div>
+            <div class="sb-app-txn">
+              <div>
+                <strong>Deposits</strong>
+                <small>Yesterday</small>
+              </div>
+              <span class="sb-txn-neutral"><%= formatCurrency(5200) %></span>
+            </div>
+            <div class="sb-app-txn">
+              <div>
+                <strong>Withdrawal</strong>
+                <small>3 days ago</small>
+              </div>
+              <span class="sb-txn-neg">-<%= formatCurrency(2200) %></span>
+            </div>
+          </div>
+          <div class="sb-app-actions-row">
+            <div class="sb-app-action">
+              <svg width="16" height="16" fill="none" stroke="#185FA5" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </div>
+            <div class="sb-app-action">
+              <svg width="16" height="16" fill="none" stroke="#185FA5" stroke-width="2" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </div>
+            <div class="sb-app-action">
+              <svg width="16" height="16" fill="none" stroke="#185FA5" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            </div>
+            <div class="sb-app-action">
+              <svg width="16" height="16" fill="none" stroke="#185FA5" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            </div>
+          </div>
         </div>
       </div>
-      <p class="trust-footnote"><%= t('All values here are product-demo indicators for presentation only.') %></p>
-    </article>
+    </div>
   </div>
 </section>
+
+
+<div class="sb-stats-bar">
+  <div class="sb-stat">
+    <strong><%= featuredStats.totalUsers %></strong>
+    <span><%= t('Active Customers') %></span>
+  </div>
+  <div class="sb-stat-divider"></div>
+  <div class="sb-stat">
+    <strong><%= t('Instant') %></strong>
+    <span><%= t('Global Transfers') %></span>
+  </div>
+  <div class="sb-stat-divider"></div>
+  <div class="sb-stat">
+    <strong><%= featuredStats.trustScore %></strong>
+    <span><%= t('Platform Uptime') %></span>
+  </div>
+</div>
+
+
+<section class="sb-section" id="features">
+  <div class="sb-section-head">
+    <h2><%= t('Banking that actually works for you') %></h2>
+    <p><%= t('Everything you need to manage your financial life, beautifully designed and instantly accessible.') %></p>
+  </div>
+
+  <div class="sb-features-grid">
+    <div class="sb-feat-card" data-reveal>
+      <div class="sb-feat-icon sb-feat-icon--blue">
+        <svg width="22" height="22" fill="none" stroke="#185FA5" stroke-width="1.8" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </div>
+      <h3><%= t('Lightning Fast Payments') %></h3>
+      <p><%= t('Send money to friends, family, or businesses instantly. Request funds with a tap and settle bills without the wait.') %></p>
+    </div>
+    <div class="sb-feat-card" data-reveal>
+      <div class="sb-feat-icon sb-feat-icon--blue">
+        <svg width="22" height="22" fill="none" stroke="#185FA5" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg>
+      </div>
+      <h3><%= t('Balance-First Design') %></h3>
+      <p><%= t('Your money, front and center. Our app is designed to give you immediate clarity on your financial position the second you open it.') %></p>
+    </div>
+    <div class="sb-feat-card" data-reveal>
+      <div class="sb-feat-icon sb-feat-icon--blue">
+        <svg width="22" height="22" fill="none" stroke="#185FA5" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h3><%= t('Total Account Control') %></h3>
+      <p><%= t('Manage limits, freeze your card instantly, and view all active subscriptions from one unified, powerful dashboard.') %></p>
+    </div>
+  </div>
+</section>
+
+<%# ── HOW IT WORKS ─────────────────────────────────────────────── %>
+<section class="sb-section sb-section--gray" id="how-it-works">
+  <div class="sb-section-head">
+    <h2><%= t('From zero to banking in minutes') %></h2>
+    <p><%= t("We've stripped away the bureaucracy. Getting started is as easy as sending a text.") %></p>
+  </div>
+
+  <div class="sb-steps">
+    <div class="sb-step" data-reveal>
+      <div class="sb-step-circle">
+        <svg width="22" height="22" fill="none" stroke="#185FA5" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <div class="sb-step-line"></div>
+      <h4><%= t('Sign up') %></h4>
+      <p><%= t('Download the app and enter your basic details. It takes less than two minutes.') %></p>
+    </div>
+    <div class="sb-step" data-reveal>
+      <div class="sb-step-circle">
+        <svg width="22" height="22" fill="none" stroke="#185FA5" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div class="sb-step-line"></div>
+      <h4><%= t('Verify identity') %></h4>
+      <p><%= t("A quick selfie and ID scan is all it takes to prove you're you.") %></p>
+    </div>
+    <div class="sb-step" data-reveal>
+      <div class="sb-step-circle">
+        <svg width="22" height="22" fill="none" stroke="#185FA5" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      </div>
+      <div class="sb-step-line"></div>
+      <h4><%= t('Fund account') %></h4>
+      <p><%= t('Transfer funds from another bank instantly, or set up direct deposit.') %></p>
+    </div>
+    <div class="sb-step" data-reveal>
+      <div class="sb-step-circle">
+        <svg width="22" height="22" fill="none" stroke="#185FA5" stroke-width="1.8" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </div>
+      <h4><%= t('Start transacting') %></h4>
+      <p><%= t('Send money, pay bills, and use your virtual card immediately.') %></p>
+    </div>
+  </div>
+</section>
+
+<%# ── SECURITY ─────────────────────────────────────────────────── %>
+<section class="sb-security-dark" id="security">
+  <div class="sb-security-inner">
+    <div class="sb-security-img">
+      <div class="sb-security-graphic">
+        <div class="sb-sec-ring sb-sec-ring-1"></div>
+        <div class="sb-sec-ring sb-sec-ring-2"></div>
+        <div class="sb-sec-ring sb-sec-ring-3"></div>
+        <div class="sb-sec-icon-center">
+          <svg width="40" height="40" fill="none" stroke="#fff" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="sb-security-copy">
+      <span class="sb-dark-eyebrow"><%= t('Security') %></span>
+      <h2><%= t('Bank-grade security, simplified.') %></h2>
+      <p><%= t("We don't just protect your money; we give you the tools to secure it yourself. Intuitive controls that keep you safe without getting in your way.") %></p>
+      <div class="sb-security-list">
+        <div class="sb-security-item">
+          <div class="sb-security-item-icon">
+            <svg width="16" height="16" fill="none" stroke="#185FA5" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          </div>
+          <div>
+            <strong><%= t('One-Tap Card Freeze') %></strong>
+            <p><%= t('Misplaced your card? Freeze it instantly in the app. Find it? Unfreeze it just as fast.') %></p>
+          </div>
+        </div>
+        <div class="sb-security-item">
+          <div class="sb-security-item-icon">
+            <svg width="16" height="16" fill="none" stroke="#185FA5" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <strong><%= t('Biometric Face Lock') %></strong>
+            <p><%= t('Your face is your key. Seamless, secure authentication for every login and major transaction.') %></p>
+          </div>
+        </div>
+        <div class="sb-security-item">
+          <div class="sb-security-item-icon">
+            <svg width="16" height="16" fill="none" stroke="#185FA5" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <div>
+            <strong><%= t('Large Transfer Verification') %></strong>
+            <p><%= t('Transfers above ₹5000 require OTP verification — an extra layer keeping your money safe.') %></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%# ── REVIEWS ──────────────────────────────────────────────────── %>
+<section class="sb-section" id="reviews">
+  <div class="sb-section-head">
+    <h2><%= t("Don't just take our word for it") %></h2>
+    <p><%= t('Join thousands of satisfied customers who have upgraded their financial lives.') %></p>
+  </div>
+
+  <div class="sb-reviews-grid">
+    <div class="sb-review-card" data-reveal>
+      <div class="sb-stars">★★★★★</div>
+      <p>"<%= t('The balance-first layout and visible security strip make it feel closer to a real banking app.') %>"</p>
+      <div class="sb-reviewer">
+          <div class="sb-reviewer-avatar sb-reviewer-avatar--sky">SJ</div>
+        <div>
+          <strong><%= t('Sarah Jenkins') %></strong>
+          <span><%= t('Small Business Owner') %></span>
+        </div>
+      </div>
+    </div>
+    <div class="sb-review-card" data-reveal>
+      <div class="sb-stars">★★★★★</div>
+      <p>"<%= t('The instant notifications and card freeze features give me so much peace of mind. The standard all banks should meet.') %>"</p>
+      <div class="sb-reviewer">
+          <div class="sb-reviewer-avatar sb-reviewer-avatar--sage">MC</div>
+        <div>
+          <strong><%= t('Michael Chang') %></strong>
+          <span><%= t('Software Engineer') %></span>
+        </div>
+      </div>
+    </div>
+    <div class="sb-review-card" data-reveal>
+      <div class="sb-stars">★★★★★</div>
+      <p>"<%= t('Setting up my account took literally three minutes. No branch visits, no paperwork. Just frictionless banking.') %>"</p>
+      <div class="sb-reviewer">
+          <div class="sb-reviewer-avatar sb-reviewer-avatar--violet">ER</div>
+        <div>
+          <strong><%= t('Elena Rodriguez') %></strong>
+          <span><%= t('Freelance Designer') %></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%# ── CTA ─────────────────────────────────────────────────────── %>
+<section class="sb-cta-section">
+  <div class="sb-cta-inner">
+    <h2><%= t('Ready to take control?') %></h2>
+    <p><%= t('Join thousands of people who have already upgraded their banking experience. It takes less than 3 minutes to open an account.') %></p>
+    <div class="sb-cta-actions">
+      <a href="/signup" class="primary-button sb-cta-primary"><%= t('Create your account') %></a>
+      <a href="/login" class="sb-cta-ghost"><%= t('Sign in') %></a>
+    </div>
+  </div>
+</section>
+
+<%# ── FOOTER ───────────────────────────────────────────────────── %>
+<footer class="sb-footer">
+  <div class="sb-footer-inner">
+    <div class="sb-footer-brand">
+      <a href="/" class="brandmark sb-footer-brandmark">SafeBank</a>
+      <p><%= t('Modern banking designed to give you clarity, speed, and total control over your financial life.') %></p>
+    </div>
+    <div class="sb-footer-links">
+      <div class="sb-footer-col">
+        <strong><%= t('Product') %></strong>
+        <a href="#features"><%= t('Features') %></a>
+        <a href="#security"><%= t('Security') %></a>
+        <a href="#how-it-works"><%= t('How it Works') %></a>
+      </div>
+      <div class="sb-footer-col">
+        <strong><%= t('Company') %></strong>
+        <a href="#"><%= t('About Us') %></a>
+        <a href="#"><%= t('Careers') %></a>
+        <a href="#"><%= t('Contact') %></a>
+      </div>
+      <div class="sb-footer-col">
+        <strong><%= t('Legal') %></strong>
+        <a href="#"><%= t('Terms of Service') %></a>
+        <a href="#"><%= t('Privacy Policy') %></a>
+        <a href="#"><%= t('Cookie Policy') %></a>
+      </div>
+    </div>
+  </div>
+  <div class="sb-footer-bottom">
+    <span>© 2026 SafeBank Technologies Inc. All rights reserved.</span>
+    <span>SafeBank is a financial technology company, not a bank. Banking services provided by partner banks, Members FDIC.</span>
+  </div>
+</footer>
+
+<%# ══════════════════════════════════════════════════════════════
+    STYLES — Scoped to sb- prefix, won't clash with existing CSS
+══════════════════════════════════════════════════════════════ %>
+

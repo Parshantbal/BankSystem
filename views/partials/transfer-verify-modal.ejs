@@ -1,0 +1,59 @@
+<div id="transferVerifyOverlay" class="tv-overlay">
+  <div id="transferVerifyModal">
+    <div class="tv-accent-bar"></div>
+
+    <div class="tv-header">
+      <div class="tv-shield-wrap">
+        <svg class="tv-shield-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <div class="tv-shield-ping"></div>
+      </div>
+      <div>
+        <p class="tv-label">Security Verification</p>
+        <h2 class="tv-title">Confirm your transfer</h2>
+      </div>
+    </div>
+
+    <div class="tv-amount-row">
+      <span class="tv-amount-label">Sending</span>
+      <span class="tv-amount-value" id="tvAmount">-</span>
+    </div>
+
+    <div class="tv-timer-row">
+      <div class="tv-timer-track">
+        <div class="tv-timer-fill" id="tvTimerBar"></div>
+      </div>
+      <span class="tv-timer-text">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <strong id="tvTimer">01:00</strong>
+      </span>
+    </div>
+
+    <div class="tv-otp-wrap">
+      <label class="tv-otp-label">One-time password from your email</label>
+      <input
+        type="text"
+        id="tvOtpInput"
+        maxlength="6"
+        inputmode="numeric"
+        placeholder="123456"
+        autocomplete="one-time-code"
+        class="tv-otp-input"
+      />
+      <p id="tvError" class="tv-error" hidden></p>
+    </div>
+
+    <button type="button" id="tvVerifyBtn" class="tv-btn-primary" data-transfer-verify-submit>
+      <svg class="button-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      Verify &amp; Complete Transfer
+    </button>
+    <button type="button" class="tv-btn-ghost" data-transfer-verify-cancel>Cancel transfer</button>
+
+    <div class="tv-resend-wrap">
+      <button id="tvResendBtn" type="button" class="tv-resend-btn" data-transfer-verify-resend hidden>
+        Didn't receive OTP? Resend
+      </button>
+    </div>
+  </div>
+</div>

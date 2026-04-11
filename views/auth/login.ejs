@@ -5,51 +5,60 @@
     <div class="auth-copy">
       <span class="eyebrow"><%= t('Login') %></span>
       <h1><%= t('Welcome back to SafeBank.') %></h1>
-      <p><%= t('Sign in with your phone or email. OTP and face lock stay available when you need them.') %></p>
+      <p><%= t('Choose how you want to sign in to your account.') %></p>
     </div>
 
-    <%# Phone + Password login %>
-    <form class="auth-form" action="/login" method="POST">
-      <label>
-        <span><%= t('Phone number') %></span>
-        <input type="tel" name="phone" placeholder="<%= t('Enter registered phone number') %>" data-phone-field />
-      </label>
+    <%# Toggle Buttons %>
+    <div class="login-toggle-bar" data-auth-tab-group data-default-tab="phone">
+      <button type="button" class="login-toggle-btn active" id="btn-phone" data-auth-tab-button="phone">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <%= t('Phone login') %>
+      </button>
+      <button type="button" class="login-toggle-btn" id="btn-email" data-auth-tab-button="email">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <%= t('Email login') %>
+      </button>
+    </div>
 
-      <label>
-        <span><%= t('Password') %></span>
-        <input type="password" name="password" placeholder="<%= t('Enter your password') %>" required />
-      </label>
+    <%# Phone + Password Form %>
+    <div id="tab-phone" data-auth-tab-panel="phone">
+      <form class="auth-form" action="/login" method="POST">
+        <label>
+          <span><%= t('Phone number') %></span>
+          <input type="tel" name="phone" placeholder="<%= t('Enter registered phone number') %>" required data-phone-field />
+        </label>
+        <label>
+          <span><%= t('Password') %></span>
+          <input type="password" name="password" placeholder="<%= t('Enter your password') %>" required />
+        </label>
+        <button class="primary-button wide-button" type="submit"><%= t('Login with phone') %></button>
+      </form>
 
-      <button class="primary-button wide-button" type="submit"><%= t('Login with phone') %></button>
-    </form>
+      <div class="auth-divider"><span><%= t('or') %></span></div>
 
-    <div class="auth-divider"><span><%= t('or login with email') %></span></div>
+      <form class="auth-form compact-auth-form" action="/login/request-otp" method="POST">
+        <label>
+          <span><%= t('OTP on phone') %></span>
+          <input type="tel" name="phone" placeholder="<%= t('Enter number for OTP') %>" required data-phone-field />
+        </label>
+        <button class="ghost-button wide-button" type="submit"><%= t('Continue with OTP') %></button>
+      </form>
+    </div>
 
-    <%# Email + Password login %>
-    <form class="auth-form" action="/login/email" method="POST">
-      <label>
-        <span><%= t('Email address') %></span>
-        <input type="email" name="email" placeholder="<%= t('Enter registered email') %>" required />
-      </label>
-
-      <label>
-        <span><%= t('Password') %></span>
-        <input type="password" name="password" placeholder="<%= t('Enter your password') %>" required />
-      </label>
-
-      <button class="primary-button wide-button" type="submit"><%= t('Login with email') %></button>
-    </form>
-
-    <div class="auth-divider"><span><%= t('or use another path') %></span></div>
-
-    <%# OTP login %>
-    <form class="auth-form compact-auth-form" action="/login/request-otp" method="POST">
-      <label>
-        <span><%= t('OTP login') %></span>
-        <input type="tel" name="phone" placeholder="<%= t('Enter number for OTP') %>" required data-phone-field />
-      </label>
-      <button class="ghost-button wide-button" type="submit"><%= t('Continue with OTP') %></button>
-    </form>
+    <%# Email + Password Form %>
+    <div id="tab-email" data-auth-tab-panel="email" hidden>
+      <form class="auth-form" action="/login/email" method="POST">
+        <label>
+          <span><%= t('Email address') %></span>
+          <input type="email" name="email" placeholder="<%= t('Enter registered email') %>" required />
+        </label>
+        <label>
+          <span><%= t('Password') %></span>
+          <input type="password" name="password" placeholder="<%= t('Enter your password') %>" required />
+        </label>
+        <button class="primary-button wide-button" type="submit"><%= t('Login with email') %></button>
+      </form>
+    </div>
 
     <div class="auth-inline-links">
       <a href="/face-login"><%= t('Use face login') %></a>

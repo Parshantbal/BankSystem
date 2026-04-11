@@ -1,0 +1,70 @@
+<% layout('layout') %>
+
+<section class="content-grid">
+  <div class="page-heading" data-reveal>
+    <span class="eyebrow">Rewards</span>
+    <h1>My Scratch Cards</h1>
+    <p>Earn cashback on every transfer above 200. Scratch and claim your rewards here.</p>
+  </div>
+
+  <% if (!cards || cards.length === 0) { %>
+    <article class="surface-card centered-card scratch-empty-card" data-reveal>
+      <div class="scratch-empty-icon">Reward</div>
+      <h3>No scratch cards yet</h3>
+      <p class="scratch-empty-copy">Transfer 200 or more to earn your first scratch card.</p>
+      <a class="primary-button" href="/payments">Go to Payments</a>
+    </article>
+
+  <% } else { %>
+    <div class="scratch-list-grid">
+      <% cards.forEach(card => { %>
+        <% const rewardTone = card.rewardType === 'cashback' ? 'cashback' : 'empty'; %>
+        <% const statusTone = card.status === 'claimed' ? 'claimed' : (card.rewardType === 'no_reward' ? 'empty' : 'pending'); %>
+        <article class="surface-card scratch-list-card scratch-list-card--<%= rewardTone %>" data-reveal>
+          <div class="scratch-list-banner scratch-list-banner--<%= rewardTone %>">
+            <div>
+              <div class="scratch-list-kicker">
+                <%= card.rewardType === 'cashback' ? 'Cashback Won' : 'Better Luck Next Time' %>
+              </div>
+              <div class="scratch-list-value scratch-list-value--<%= rewardTone %>">
+                <%= card.rewardType === 'cashback' ? 'Rs. ' + card.rewardAmount : 'No reward' %>
+              </div>
+            </div>
+            <div class="scratch-list-emoji">
+              <%= card.rewardType === 'cashback' ? 'WIN' : 'TRY' %>
+            </div>
+          </div>
+
+          <div class="scratch-list-body">
+            <div class="scratch-list-meta">
+              <span class="scratch-list-date">
+                <%= new Date(card.createdAt).toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' }) %>
+              </span>
+              <span class="scratch-list-badge scratch-list-badge--<%= statusTone %>">
+                <%= card.status === 'claimed' ? 'Claimed' : (card.rewardType === 'no_reward' ? 'No reward' : 'Unclaimed') %>
+              </span>
+            </div>
+
+            <% if (card.rewardType === 'cashback' && card.status !== 'claimed') { %>
+              <button
+                type="button"
+                class="scratch-claim-button"
+                data-claim-card
+                data-card-id="<%= card._id %>"
+                data-amount="<%= card.rewardAmount %>"
+              >
+                Add Rs. <%= card.rewardAmount %> to Wallet
+              </button>
+            <% } %>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+
+    <div class="scratch-list-footer">
+      <a class="ghost-button" href="/payments">Transfer more to earn cards</a>
+    </div>
+  <% } %>
+</section>
+
+<div id="claimToast" class="scratch-toast"></div>

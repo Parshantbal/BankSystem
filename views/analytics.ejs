@@ -27,17 +27,17 @@
 
   <article class="surface-card" data-reveal>
     <div class="section-heading">
-        <div>
-          <span class="eyebrow"><%= t('7-day movement') %></span>
-          <h2><%= t('Inflow vs outflow') %></h2>
-        </div>
+      <div>
+        <span class="eyebrow"><%= t('7-day movement') %></span>
+        <h2><%= t('Inflow vs outflow') %></h2>
       </div>
+    </div>
     <div class="chart-grid">
       <% chartData.forEach((item) => { %>
         <div class="chart-group">
           <div class="chart-bars">
-            <span class="chart-bar inflow" style="height: <%= item.inflowHeight %>"></span>
-            <span class="chart-bar outflow" style="height: <%= item.outflowHeight %>"></span>
+            <span class="chart-bar inflow" data-chart-height="<%= item.inflowHeight %>"></span>
+            <span class="chart-bar outflow" data-chart-height="<%= item.outflowHeight %>"></span>
           </div>
           <small><%= formatChartLabel(item.label) %></small>
         </div>

@@ -1,0 +1,85 @@
+<% layout('layout') %>
+
+<section class="scratch-shell">
+  <article class="scratch-card-wrapper" data-reveal data-scratch-card-shell data-card-id="<%= card._id %>">
+    <div class="scratch-top">
+      <span class="eyebrow">SafeBank Rewards</span>
+      <h1>Scratch to reveal your reward!</h1>
+      <p>You earned this card by completing a transfer. Scratch below to see what you won.</p>
+    </div>
+
+    <% if (card.isScratched) { %>
+      <div class="reward-revealed">
+        <% if (card.rewardType === 'cashback') { %>
+          <div class="reward-win">
+            <div class="reward-icon win-icon">
+              <svg width="40" height="40" fill="none" stroke="#3B6D11" stroke-width="1.5" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <div class="reward-amount">Rs. <%= card.rewardAmount %></div>
+            <div class="reward-label">Cashback won!</div>
+            <% if (!card.isClaimed) { %>
+              <% if (new Date() < card.expiresAt) { %>
+                <form action="/scratch-card/<%= card._id %>/claim" method="POST">
+                  <button class="primary-button wide-button" type="submit">Add Rs. <%= card.rewardAmount %> to wallet</button>
+                </form>
+                <p class="expires-note">Expires on <%= card.expiresAt.toLocaleDateString('en-IN') %></p>
+              <% } else { %>
+                <p class="expired-note">This reward has expired.</p>
+              <% } %>
+            <% } else { %>
+              <div class="claimed-badge">Cashback claimed!</div>
+            <% } %>
+          </div>
+        <% } else { %>
+          <div class="reward-lose">
+            <div class="reward-icon lose-icon">
+              <svg width="40" height="40" fill="none" stroke="#854F0B" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 15s1.5-2 4-2 4 2 4 2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+            </div>
+            <div class="reward-label-lose">Better luck next time!</div>
+            <p class="reward-sub">Keep transacting to earn more scratch cards.</p>
+            <a href="/dashboard" class="primary-button wide-button scratch-back-link">Back to dashboard</a>
+          </div>
+        <% } %>
+      </div>
+    <% } else { %>
+      <div class="scratch-area-wrap">
+        <div class="scratch-hint">Scratch the card below</div>
+
+        <div class="scratch-container">
+          <div class="reward-underneath" id="rewardUnderneath">
+            <div class="underneath-inner">
+              <svg width="32" height="32" fill="none" stroke="#888" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+              <span>Scratching...</span>
+            </div>
+          </div>
+          <canvas id="scratchCanvas" width="320" height="200"></canvas>
+        </div>
+
+        <p class="scratch-sub">Use your finger or mouse to scratch</p>
+      </div>
+
+      <div id="resultArea" hidden>
+        <div id="winResult" class="reward-win" hidden>
+          <div class="reward-icon win-icon">
+            <svg width="40" height="40" fill="none" stroke="#3B6D11" stroke-width="1.5" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <div class="reward-amount" id="winAmount"></div>
+          <div class="reward-label">Cashback won!</div>
+          <form action="/scratch-card/<%= card._id %>/claim" method="POST">
+            <button class="primary-button wide-button" type="submit" id="claimBtn">Add to wallet</button>
+          </form>
+          <p class="expires-note">Expires on <%= card.expiresAt.toLocaleDateString('en-IN') %></p>
+        </div>
+
+        <div id="loseResult" class="reward-lose" hidden>
+          <div class="reward-icon lose-icon">
+            <svg width="40" height="40" fill="none" stroke="#854F0B" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 15s1.5-2 4-2 4 2 4 2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          </div>
+          <div class="reward-label-lose">Better luck next time!</div>
+          <p class="reward-sub">Keep transacting to earn more scratch cards.</p>
+          <a href="/dashboard" class="primary-button wide-button scratch-back-link">Back to dashboard</a>
+        </div>
+      </div>
+    <% } %>
+  </article>
+</section>

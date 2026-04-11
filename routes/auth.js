@@ -97,7 +97,7 @@ function completeLogin(req, res, user, successMessage) {
   });
 }
 
-// ─── Signup ───────────────────────────────────────────────────────────────────
+
 
 router.get('/signup', isGuest, (req, res) => {
   res.render('auth/signup', {
@@ -109,6 +109,7 @@ router.get('/signup', isGuest, (req, res) => {
 
 router.post('/signup/request-otp', isGuest, validateSignupRequest, async (req, res) => {
   const { fullName, phone, email, password } = req.body;
+  console.log('Signup email received:', email);
  
   const passwordHash = await hashPassword(password);
 
@@ -142,6 +143,7 @@ router.post('/signup/request-otp', isGuest, validateSignupRequest, async (req, r
   }
 
   let otpResult;
+  console.log('beginOtpSession email:', email);
   try {
     otpResult = await beginOtpSession({ phone, email, purpose: 'signup', req });
   } catch (error) {
@@ -163,7 +165,7 @@ router.post('/signup/request-otp', isGuest, validateSignupRequest, async (req, r
   return res.redirect('/verify-otp');
 });
 
-// ─── Login ────────────────────────────────────────────────────────────────────
+
 
 router.get('/login', isGuest, (req, res) => {
   res.render('auth/login', {
@@ -209,7 +211,7 @@ router.post('/login', isGuest, validatePasswordLogin, async (req, res) => {
   return completeLogin(req, res, user, 'Welcome back to SafeBank.');
 });
 
-// ─── Email + Password login ───────────────────────────────────────────────────
+
 
 router.post('/login/email', async (req, res) => {
   const email = String(req.body.email || '').trim().toLowerCase();
@@ -272,13 +274,13 @@ router.post('/login/email', async (req, res) => {
   }
 });
 
-// ─── Forgot Password ──────────────────────────────────────────────────────────
+
 
 router.post('/forgot-password/request-otp', isGuest, async (req, res) => {
   const rawPhone = req.body.phone ? String(req.body.phone).trim() : '';
   const rawEmail = req.body.email ? String(req.body.email).trim().toLowerCase() : '';
 
-  // Decide lookup mode — whichever field was filled
+  
   const byEmail = !rawPhone && !!rawEmail;
 
   let user = null;
@@ -367,7 +369,7 @@ router.post('/login/request-otp', isGuest, validateOtpRequest, async (req, res) 
   return res.redirect('/verify-otp');
 });
 
-// ─── OTP Verify ───────────────────────────────────────────────────────────────
+
 
 router.get('/verify-otp', isGuest, (req, res) => {
   if (!req.session.pendingAuth) {
@@ -518,7 +520,7 @@ router.post('/forgot-password/reset', isGuest, async (req, res) => {
     return res.redirect('/forgot-password');
   }
 
-  // ✅ FIX 4: await added — naya password bhi Promise store ho raha tha pehle
+
   user.passwordHash = await hashPassword(password);
   user.status = 'active';
   await user.save();
@@ -528,7 +530,6 @@ router.post('/forgot-password/reset', isGuest, async (req, res) => {
   return res.redirect('/login');
 });
 
-// ─── Face Login ───────────────────────────────────────────────────────────────
 
 router.get('/face-login', isGuest, (req, res) => {
   res.render('auth/face-login', {
@@ -610,12 +611,18 @@ router.post('/face/verify-login', isGuest, validateOtpRequest, validateFaceImage
   const faceMatch = await compareFaceImage({
     storedImagePath: enrollment.imagePath,
     probeImageData: req.body.imageData,
+    
   });
 
-  if (!faceMatch.matched) {
-    req.flash('error', `Face match could not be confirmed. Similarity score ${Math.round(faceMatch.similarity * 100)}%. Please use OTP if needed.`);
-    return res.redirect('/face-login');
-  }
+  console.log("Face Match Result:", faceMatch);
+
+if (!faceMatch.matched || faceMatch.similarity < 0.8) {
+  req.flash(
+    'error',
+    `Face match failed. Similarity: ${Math.round(faceMatch.similarity * 100)}%`
+  );
+  return res.redirect('/face-login');
+}
 
   enrollment.lastUsedAt = new Date();
   await enrollment.save();

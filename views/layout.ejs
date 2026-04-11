@@ -36,5 +36,7 @@
     <% pageModuleScripts.forEach((scriptPath) => { %>
       <script type="module" src="<%= scriptPath %>"></script>
     <% }) %>
+    <%- include('partials/ai-chat') %>
+    <%- include('partials/transfer-verify-modal') %>
   </body>
 </html>

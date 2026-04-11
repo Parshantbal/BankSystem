@@ -4,10 +4,12 @@
   <article class="auth-card" data-reveal>
     <div class="auth-copy">
       <span class="eyebrow"><%= t('OTP verification') %></span>
-      <h1><%= t('Confirm the 6-digit code sent to {phone}.', { phone: maskedPhone }) %></h1>
+      <%# Email dikhao, phone nahi %>
+      <h1><%= t('Confirm the 6-digit code sent to {email}.', { email: pendingAuth.email }) %></h1>
       <p><%= verifyDescription %></p>
     </div>
 
+    <%# Firebase wala block — same rakha, agar future mein zaroorat ho %>
     <% if (otpMode === 'firebase') { %>
       <div class="otp-hint-card firebase-info-card">
         <strong><%= t('Firebase secure OTP') %></strong>
@@ -56,12 +58,8 @@
         </div>
       </div>
     <% } else { %>
-      <% if (devOtp) { %>
-        <div class="otp-hint-card">
-          <strong><%= t('Demo OTP') %></strong>
-          <p><%- t('Use {otp} ', { otp: `<span>${devOtp}</span>` }) %></p>
-        </div>
-      <% } %>
+
+      <%# devOtp card poora hata diya — ab koi hint nahi dikhega %>
 
       <form class="auth-form" action="<%= verifyAction %>" method="POST">
         <label>

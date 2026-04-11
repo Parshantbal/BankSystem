@@ -1,14 +1,12 @@
 const crypto = require('crypto');
 const nodemailer = require('nodemailer');
 
-// OTP in-memory store: { email: { code, expiresAt, attempts } }
-// Production mein Redis ya MongoDB use karo
+
 const otpStore = new Map();
 
 const OTP_EXPIRY_MS = 10 * 60 * 1000; // 10 minutes
 const MAX_ATTEMPTS = 5;
 
-// ─── Nodemailer transporter ───────────────────────────────────────────────────
 
 function createTransporter() {
   return nodemailer.createTransport({
@@ -22,15 +20,15 @@ function createTransporter() {
   });
 }
 
-// ─── Generate 6-digit OTP ─────────────────────────────────────────────────────
+
 
 function generateOtp() {
   return String(crypto.randomInt(100000, 999999));
 }
 
-// ─── Send OTP email ───────────────────────────────────────────────────────────
 
 async function sendOtpEmail(email, otp) {
+  console.log("OTP is being sent to:", email);
   const transporter = createTransporter();
 
   await transporter.sendMail({
@@ -59,13 +57,10 @@ async function sendOtpEmail(email, otp) {
   });
 }
 
-// ─── Public API (same shape as firebaseOtp.js exports) ───────────────────────
 
-/**
- * Generate + store + email an OTP to the given email address.
- * Returns { success: true } or throws an error.
- */
-async function sendOtp(email) {
+
+async function sendOtp({email}) {
+  console.log("🔥 sendOtp called with:", email);
   if (!email) throw new Error('Email address is required to send OTP.');
 
   const otp = generateOtp();
@@ -77,12 +72,8 @@ async function sendOtp(email) {
   return { success: true };
 }
 
-/**
- * Verify an OTP for the given email.
- * Returns { valid: true } on success.
- * Returns { valid: false, reason: '...' } on failure.
- */
-function verifyOtp(email, inputCode) {
+
+function verifyOtp({email, inputCode}) {
   const record = otpStore.get(email);
 
   if (!record) {
@@ -105,25 +96,22 @@ function verifyOtp(email, inputCode) {
     return { valid: false, reason: 'Incorrect OTP. Please try again.' };
   }
 
-  otpStore.delete(email); // single-use
+  otpStore.delete(email); 
   return { valid: true };
 }
 
-/**
- * Drop-in compatibility: these replace the Firebase client-side config helpers.
- * Since we use server-side email OTP, no client config is needed.
- */
+
 function getFirebaseClientConfig() {
-  return null; // email OTP needs no client-side config
+  return null; 
 }
 
 function isFirebaseOtpEnabled() {
-  return false; // tells views to show email OTP flow instead
+  return false; 
 }
 
 module.exports = {
   sendOtp,
   verifyOtp,
-  getFirebaseClientConfig, // keeps app.js import working unchanged
-  isFirebaseOtpEnabled,    // keeps app.js import working unchanged
+  getFirebaseClientConfig, 
+  isFirebaseOtpEnabled,    
 };

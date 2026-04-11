@@ -1,0 +1,83 @@
+<% if (isAuthenticated) { %>
+
+<div id="sbAiWidget">
+  <button id="sbAiBtn" type="button" title="SafeBank AI" data-ai-toggle>
+    <span id="sbAiBtnIcon">
+      <svg width="22" height="22" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M12 2a10 10 0 0 1 10 10c0 5.52-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2z"/>
+        <path d="M8 12h.01M12 12h.01M16 12h.01"/>
+      </svg>
+    </span>
+  </button>
+
+  <div id="sbAiPanel">
+    <div id="sbAiHeader">
+      <div class="sbai-header-left">
+        <div class="sbai-avatar">
+          <svg width="16" height="16" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M12 2a10 10 0 0 1 10 10c0 5.52-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2z"/>
+            <path d="M8 12h.01M12 12h.01M16 12h.01"/>
+          </svg>
+        </div>
+        <div>
+          <div class="sbai-name">SafeBank AI</div>
+          <div class="sbai-status">
+            <span class="sbai-dot"></span> Online
+          </div>
+        </div>
+      </div>
+      <div class="sbai-header-right">
+        <button class="sbai-tab active" type="button" id="tabChat" data-ai-tab-button="chat">Chat</button>
+        <button class="sbai-tab" type="button" id="tabCommand" data-ai-tab-button="command">Commands</button>
+        <button type="button" class="sbai-close" data-ai-toggle>x</button>
+      </div>
+    </div>
+
+    <div id="sbChatTab" class="sbai-panel-tab sbai-panel-tab--chat">
+      <div id="sbMessages">
+        <div class="sbai-msg sbai-msg--ai">
+          <div class="sbai-bubble">
+            Welcome to SafeBank AI. Ask about balance, transactions, or security tips.
+          </div>
+        </div>
+      </div>
+      <div id="sbChatInput">
+        <input type="text" id="sbMsgInput" placeholder="Ask anything..." />
+        <button type="button" id="sbSendBtn" data-ai-send-message>
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="sbCommandTab" class="sbai-panel-tab" hidden>
+      <div class="sbai-command-hint">
+        <p>Type or speak a request and SafeBank AI will guide the next step.</p>
+        <div class="sbai-examples">
+          <button type="button" data-ai-example="Send 500 to 9876543210">Send 500 to 9876543210</button>
+          <button type="button" data-ai-example="Add 1000 to wallet">Add 1000 to wallet</button>
+          <button type="button" data-ai-example="Freeze my card">Freeze my card</button>
+          <button type="button" data-ai-example="Go to payments">Go to payments</button>
+        </div>
+      </div>
+      <div id="sbCommandResult" hidden></div>
+      <div id="sbCommandInput">
+        <input type="text" id="sbCmdInput" placeholder="Type a command..." />
+        <button type="button" id="sbVoiceBtn" title="Voice command" data-ai-voice>
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="9" y="2" width="6" height="11" rx="3"/>
+            <path d="M19 10a7 7 0 0 1-14 0M12 19v3M8 22h8"/>
+          </svg>
+        </button>
+        <button type="button" id="sbCmdSendBtn" data-ai-send-command>
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<% } %>
